@@ -1,0 +1,167 @@
+\doxysection{Forme\+Composee Class Reference}
+\hypertarget{class_forme_composee}{}\label{class_forme_composee}\index{FormeComposee@{FormeComposee}}
+Inheritance diagram for Forme\+Composee:\+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[height=2.000000cm]{class_forme_composee}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{class_forme_composee_a3f0c6165fafd6d081e98ea9ec6c392c2}\label{class_forme_composee_a3f0c6165fafd6d081e98ea9ec6c392c2} 
+{\bfseries Forme\+Composee} (const ECouleur \&couleur=ECouleur::\+\+BLACK, \doxymbox{\hyperlink{class_forme_composee}{Forme\+Composee}} \texorpdfstring{$\ast$}{*}parent=NULL)
+\item 
+\Hypertarget{class_forme_composee_a2729985a7d643dd1d820b826d2a2ff83}\label{class_forme_composee_a2729985a7d643dd1d820b826d2a2ff83} 
+void {\bfseries ajouter} (\doxymbox{\hyperlink{class_forme}{Forme}} \texorpdfstring{$\ast$}{*}f)
+\item 
+\Hypertarget{class_forme_composee_a1f4ed261596b11080d5cb57248a2e78a}\label{class_forme_composee_a1f4ed261596b11080d5cb57248a2e78a} 
+size\+\_\+t {\bfseries size} () const
+\item 
+\Hypertarget{class_forme_composee_aa89b1a0fa50ad8df4145979a43dda884}\label{class_forme_composee_aa89b1a0fa50ad8df4145979a43dda884} 
+const vector$<$ \doxymbox{\hyperlink{class_forme}{Forme}} \texorpdfstring{$\ast$}{*} $>$ \& {\bfseries formes} () const
+\item 
+double \doxymbox{\hyperlink{class_forme_composee_a9b891bc17c05bdc9f46bcb6a108ee438}{aire}} () const
+\item 
+void \doxymbox{\hyperlink{class_forme_composee_aaae34b64d30497e99b3000c7a62d7188}{translater}} (const \doxymbox{\hyperlink{class_vecteur2_d}{Vecteur2D}} \&translation)
+\item 
+void \doxymbox{\hyperlink{class_forme_composee_a1ad755f3de16b5408dab1eabe17a9578}{homothetie}} (const double \&rapport, const \doxymbox{\hyperlink{class_vecteur2_d}{Vecteur2D}} \&pivot=Vecteur2\+D::\+\+Zero)
+\item 
+void \doxymbox{\hyperlink{class_forme_composee_ab79a13a3bbfb739eff5b5a4d20823c60}{rotation}} (const double \&angle, const \doxymbox{\hyperlink{class_vecteur2_d}{Vecteur2D}} \&pivot=Vecteur2\+D::\+\+Zero)
+\item 
+void \doxymbox{\hyperlink{class_forme_composee_aa68db9dd4a213595c2cff89aed5f03a1}{dessiner}} (const \doxymbox{\hyperlink{class_visiteur_framework}{Visiteur\+Framework}} \texorpdfstring{$\ast$}{*}v) const
+\item 
+void \doxymbox{\hyperlink{class_forme_composee_a7c594e7f843ea63ba42d1be647c7c1bd}{sauvegarder}} (const \doxymbox{\hyperlink{class_visiteur_sauvegarde_forme}{Visiteur\+Sauvegarde\+Forme}} \texorpdfstring{$\ast$}{*}v, ostream \&f) const
+\item 
+\doxymbox{\hyperlink{class_vecteur2_d}{Vecteur2D}} \doxymbox{\hyperlink{class_forme_composee_ab953064935761a4b3f22b17082a517bd}{centroide}} () const
+\item 
+\doxymbox{\hyperlink{class_forme_composee_a32ff75435f124a44081033d74f841315}{operator string}} () const
+\end{DoxyCompactItemize}
+\doxysubsection*{Public Member Functions inherited from \doxymbox{\hyperlink{class_forme}{Forme}}}
+\begin{DoxyCompactItemize}
+\item 
+{\bfseries Forme} (const ECouleur \&couleur, \doxymbox{\hyperlink{class_forme_composee}{Forme\+Composee}} \texorpdfstring{$\ast$}{*}parent=NULL)
+\item 
+\doxymbox{\hyperlink{class_forme_composee}{Forme\+Composee}} \texorpdfstring{$\ast$}{*} {\bfseries Parent} () const
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Additional Inherited Members}
+\doxysubsection*{Public Types inherited from \doxymbox{\hyperlink{class_forme}{Forme}}}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{class_forme_a3b1bd0507fc20a69e92796f7fb87b008}\label{class_forme_a3b1bd0507fc20a69e92796f7fb87b008} 
+enum {\bfseries ECouleur} \{ \newline
+{\bfseries BLACK} = 0
+, {\bfseries BLUE} = 1
+, {\bfseries RED} = 2
+, {\bfseries GREEN} = 3
+, \newline
+{\bfseries YELLOW} = 4
+, {\bfseries CYAN} = 5
+ \}
+\end{DoxyCompactItemize}
+\doxysubsection*{Static Public Member Functions inherited from \doxymbox{\hyperlink{class_forme}{Forme}}}
+\begin{DoxyCompactItemize}
+\item 
+static int {\bfseries charger} (ifstream \&f, vector$<$ \doxymbox{\hyperlink{class_forme}{Forme}} \texorpdfstring{$\ast$}{*} $>$ \&out)
+\end{DoxyCompactItemize}
+\doxysubsection*{Public Attributes inherited from \doxymbox{\hyperlink{class_forme}{Forme}}}
+\begin{DoxyCompactItemize}
+\item 
+ECouleur {\bfseries Couleur}
+\end{DoxyCompactItemize}
+\doxysubsection*{Protected Member Functions inherited from \doxymbox{\hyperlink{class_forme}{Forme}}}
+\begin{DoxyCompactItemize}
+\item 
+void {\bfseries Parent} (\doxymbox{\hyperlink{class_forme_composee}{Forme\+Composee}} \texorpdfstring{$\ast$}{*}parent)
+\end{DoxyCompactItemize}
+
+
+\label{doc-func-members}
+\Hypertarget{class_forme_composee_doc-func-members}
+\doxysubsection{Member Function Documentation}
+\Hypertarget{class_forme_composee_a9b891bc17c05bdc9f46bcb6a108ee438}\index{FormeComposee@{FormeComposee}!aire@{aire}}
+\index{aire@{aire}!FormeComposee@{FormeComposee}}
+\doxysubsubsection{\texorpdfstring{aire()}{aire()}}
+{\footnotesize\ttfamily \label{class_forme_composee_a9b891bc17c05bdc9f46bcb6a108ee438} 
+double Forme\+Composee::\+aire (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [virtual]}}
+
+
+
+Implements \doxymbox{\hyperlink{class_forme}{Forme}}.
+
+\Hypertarget{class_forme_composee_ab953064935761a4b3f22b17082a517bd}\index{FormeComposee@{FormeComposee}!centroide@{centroide}}
+\index{centroide@{centroide}!FormeComposee@{FormeComposee}}
+\doxysubsubsection{\texorpdfstring{centroide()}{centroide()}}
+{\footnotesize\ttfamily \label{class_forme_composee_ab953064935761a4b3f22b17082a517bd} 
+\doxymbox{\hyperlink{class_vecteur2_d}{Vecteur2D}} Forme\+Composee::\+centroide (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [virtual]}}
+
+
+
+Implements \doxymbox{\hyperlink{class_forme}{Forme}}.
+
+\Hypertarget{class_forme_composee_aa68db9dd4a213595c2cff89aed5f03a1}\index{FormeComposee@{FormeComposee}!dessiner@{dessiner}}
+\index{dessiner@{dessiner}!FormeComposee@{FormeComposee}}
+\doxysubsubsection{\texorpdfstring{dessiner()}{dessiner()}}
+{\footnotesize\ttfamily \label{class_forme_composee_aa68db9dd4a213595c2cff89aed5f03a1} 
+void Forme\+Composee::\+dessiner (\begin{DoxyParamCaption}\item[{const \doxymbox{\hyperlink{class_visiteur_framework}{Visiteur\+Framework}} \texorpdfstring{$\ast$}{*}}]{v}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [virtual]}}
+
+
+
+Implements \doxymbox{\hyperlink{class_forme}{Forme}}.
+
+\Hypertarget{class_forme_composee_a1ad755f3de16b5408dab1eabe17a9578}\index{FormeComposee@{FormeComposee}!homothetie@{homothetie}}
+\index{homothetie@{homothetie}!FormeComposee@{FormeComposee}}
+\doxysubsubsection{\texorpdfstring{homothetie()}{homothetie()}}
+{\footnotesize\ttfamily \label{class_forme_composee_a1ad755f3de16b5408dab1eabe17a9578} 
+void Forme\+Composee::\+homothetie (\begin{DoxyParamCaption}\item[{const double \&}]{rapport}{, }\item[{const \doxymbox{\hyperlink{class_vecteur2_d}{Vecteur2D}} \&}]{pivot}{ = {\ttfamily Vecteur2D:\+:\+Zero}}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [virtual]}}
+
+
+
+Implements \doxymbox{\hyperlink{class_forme}{Forme}}.
+
+\Hypertarget{class_forme_composee_a32ff75435f124a44081033d74f841315}\index{FormeComposee@{FormeComposee}!operator string@{operator string}}
+\index{operator string@{operator string}!FormeComposee@{FormeComposee}}
+\doxysubsubsection{\texorpdfstring{operator string()}{operator string()}}
+{\footnotesize\ttfamily \label{class_forme_composee_a32ff75435f124a44081033d74f841315} 
+Forme\+Composee::\+operator string (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [virtual]}}
+
+
+
+Reimplemented from \doxymbox{\hyperlink{class_forme}{Forme}}.
+
+\Hypertarget{class_forme_composee_ab79a13a3bbfb739eff5b5a4d20823c60}\index{FormeComposee@{FormeComposee}!rotation@{rotation}}
+\index{rotation@{rotation}!FormeComposee@{FormeComposee}}
+\doxysubsubsection{\texorpdfstring{rotation()}{rotation()}}
+{\footnotesize\ttfamily \label{class_forme_composee_ab79a13a3bbfb739eff5b5a4d20823c60} 
+void Forme\+Composee::\+rotation (\begin{DoxyParamCaption}\item[{const double \&}]{angle}{, }\item[{const \doxymbox{\hyperlink{class_vecteur2_d}{Vecteur2D}} \&}]{pivot}{ = {\ttfamily Vecteur2D:\+:\+Zero}}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [virtual]}}
+
+
+
+Implements \doxymbox{\hyperlink{class_forme}{Forme}}.
+
+\Hypertarget{class_forme_composee_a7c594e7f843ea63ba42d1be647c7c1bd}\index{FormeComposee@{FormeComposee}!sauvegarder@{sauvegarder}}
+\index{sauvegarder@{sauvegarder}!FormeComposee@{FormeComposee}}
+\doxysubsubsection{\texorpdfstring{sauvegarder()}{sauvegarder()}}
+{\footnotesize\ttfamily \label{class_forme_composee_a7c594e7f843ea63ba42d1be647c7c1bd} 
+void Forme\+Composee::\+sauvegarder (\begin{DoxyParamCaption}\item[{const \doxymbox{\hyperlink{class_visiteur_sauvegarde_forme}{Visiteur\+Sauvegarde\+Forme}} \texorpdfstring{$\ast$}{*}}]{v}{, }\item[{ostream \&}]{f}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [virtual]}}
+
+
+
+Implements \doxymbox{\hyperlink{class_forme}{Forme}}.
+
+\Hypertarget{class_forme_composee_aaae34b64d30497e99b3000c7a62d7188}\index{FormeComposee@{FormeComposee}!translater@{translater}}
+\index{translater@{translater}!FormeComposee@{FormeComposee}}
+\doxysubsubsection{\texorpdfstring{translater()}{translater()}}
+{\footnotesize\ttfamily \label{class_forme_composee_aaae34b64d30497e99b3000c7a62d7188} 
+void Forme\+Composee::\+translater (\begin{DoxyParamCaption}\item[{const \doxymbox{\hyperlink{class_vecteur2_d}{Vecteur2D}} \&}]{translation}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [virtual]}}
+
+
+
+Implements \doxymbox{\hyperlink{class_forme}{Forme}}.
+
+
+
+The documentation for this class was generated from the following files:\+\begin{DoxyCompactItemize}
+\item 
+CPP/\+include/\+Forme\+Composee.\+h\item 
+CPP/\+src/\+Forme\+Composee.\+cpp\end{DoxyCompactItemize}

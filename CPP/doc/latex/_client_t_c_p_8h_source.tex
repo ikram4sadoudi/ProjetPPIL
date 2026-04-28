@@ -1,0 +1,59 @@
+\doxysection{Client\+TCP.\+h}
+\hypertarget{_client_t_c_p_8h_source}{}\label{_client_t_c_p_8h_source}\index{CPP/include/ClientTCP.h@{CPP/include/ClientTCP.h}}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#pragma\ once}}
+\DoxyCodeLine{00002\ \textcolor{comment}{//\ Winsock\ DOIT\ être\ inclus\ en\ premier,\ avant\ tout}}
+\DoxyCodeLine{00003\ \textcolor{preprocessor}{\#define\ WIN32\_LEAN\_AND\_MEAN}}
+\DoxyCodeLine{00004\ \textcolor{preprocessor}{\#include\ <winsock2.h>}}
+\DoxyCodeLine{00005\ \textcolor{preprocessor}{\#include\ <windows.h>}}
+\DoxyCodeLine{00006\ \textcolor{preprocessor}{\#include\ <string>}}
+\DoxyCodeLine{00007\ \textcolor{preprocessor}{\#include\ <sstream>}}
+\DoxyCodeLine{00008\ \textcolor{preprocessor}{\#include\ "{}Erreur.h"{}}}
+\DoxyCodeLine{00009\ \textcolor{preprocessor}{\#define\ MAX\_LEN\ 4096}}
+\DoxyCodeLine{00010\ }
+\DoxyCodeLine{00011\ \textcolor{keyword}{using\ namespace\ }std;}
+\DoxyCodeLine{00012\ }
+\DoxyCodeLine{00013\ \textcolor{keyword}{class\ }ClientTCP\ \{}
+\DoxyCodeLine{00014\ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00015\ \ \ \ \ WSAData\ \_wsaData;}
+\DoxyCodeLine{00016\ \ \ \ \ SOCKET\ \_sock;}
+\DoxyCodeLine{00017\ \ \ \ \ SOCKADDR\_IN\ \_sockaddr;}
+\DoxyCodeLine{00018\ \ \ \ \ \textcolor{keywordtype}{string}\ \_addr\ =\ \textcolor{stringliteral}{"{}"{}};}
+\DoxyCodeLine{00019\ \ \ \ \ \textcolor{keywordtype}{short}\ \_port\ =\ 0;}
+\DoxyCodeLine{00020\ \ \ \ \ \textcolor{keywordtype}{bool}\ \_isConnected\ =\ \textcolor{keyword}{false};}
+\DoxyCodeLine{00021\ }
+\DoxyCodeLine{00022\ \ \ \ \ \textcolor{comment}{//\ Constructeur\ privee\ =\ Singleton}}
+\DoxyCodeLine{00023\ \ \ \ \ ClientTCP()\ \{\}}
+\DoxyCodeLine{00024\ }
+\DoxyCodeLine{00025\ \ \ \ \ \textcolor{comment}{//\ Interdire\ la\ copie}}
+\DoxyCodeLine{00026\ \ \ \ \ ClientTCP(\textcolor{keyword}{const}\ ClientTCP\&)\ =\ \textcolor{keyword}{delete};}
+\DoxyCodeLine{00027\ \ \ \ \ \textcolor{keyword}{const}\ ClientTCP\&\ operator=(\textcolor{keyword}{const}\ ClientTCP\&)\ =\ \textcolor{keyword}{delete};}
+\DoxyCodeLine{00028\ }
+\DoxyCodeLine{00029\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00030\ \ \ \ \ \textcolor{comment}{//\ Point\ d\ accees\ unique\ au\ Singleton}}
+\DoxyCodeLine{00031\ \ \ \ \ \textcolor{keyword}{static}\ ClientTCP\&\ getClientTCP()\ \{}
+\DoxyCodeLine{00032\ \ \ \ \ \ \ \ \ \textcolor{keyword}{static}\ ClientTCP\ instance;}
+\DoxyCodeLine{00033\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ instance;}
+\DoxyCodeLine{00034\ \ \ \ \ \}}
+\DoxyCodeLine{00035\ }
+\DoxyCodeLine{00036\ \ \ \ \ \textcolor{keywordtype}{bool}\ isConnected()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ \_isConnected;\ \}}
+\DoxyCodeLine{00037\ \ \ \ \ \textcolor{keyword}{const}\ \textcolor{keywordtype}{string}\&\ adresse()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ \_addr;\ \}}
+\DoxyCodeLine{00038\ \ \ \ \ \textcolor{keywordtype}{short}\ port()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ \_port;\ \}}
+\DoxyCodeLine{00039\ }
+\DoxyCodeLine{00040\ \ \ \ \ \textcolor{keywordtype}{void}\ Connect(\textcolor{keyword}{const}\ \textcolor{keywordtype}{string}\ \&adresse,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{short}\ \&port);}
+\DoxyCodeLine{00041\ \ \ \ \ \textcolor{keywordtype}{string}\ Send(\textcolor{keyword}{const}\ \textcolor{keywordtype}{string}\ \&message,\ \textcolor{keywordtype}{bool}\ awaitResponse\ =\ \textcolor{keyword}{false})\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00042\ \ \ \ \ \textcolor{keywordtype}{void}\ Disconnect();}
+\DoxyCodeLine{00043\ }
+\DoxyCodeLine{00044\ \ \ \ \ \textcolor{keyword}{operator}\ string()\textcolor{keyword}{\ const\ }\{}
+\DoxyCodeLine{00045\ \ \ \ \ \ \ \ \ ostringstream\ os;}
+\DoxyCodeLine{00046\ \ \ \ \ \ \ \ \ os\ <<\ \textcolor{stringliteral}{"{}ClientTCP[adresse=\(\backslash\)"{}"{}}\ <<\ \_addr\ <<\ \textcolor{stringliteral}{"{}\(\backslash\)"{},\ port="{}}\ <<\ \_port\ <<\ \textcolor{stringliteral}{"{}]"{}};}
+\DoxyCodeLine{00047\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ os.str();}
+\DoxyCodeLine{00048\ \ \ \ \ \}}
+\DoxyCodeLine{00049\ }
+\DoxyCodeLine{00050\ \ \ \ \ \textcolor{keyword}{friend}\ ostream\&\ operator<<(ostream\&\ s,\ \textcolor{keyword}{const}\ ClientTCP\ \&c)\ \{}
+\DoxyCodeLine{00051\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ s\ <<\ (string)c;}
+\DoxyCodeLine{00052\ \ \ \ \ \}}
+\DoxyCodeLine{00053\ \};}
+
+\end{DoxyCode}

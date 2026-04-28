@@ -1,0 +1,35 @@
+\doxysection{Chargeur\+Segment.\+h}
+\hypertarget{_chargeur_segment_8h_source}{}\label{_chargeur_segment_8h_source}\index{CPP/include/ChargeurSegment.h@{CPP/include/ChargeurSegment.h}}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#pragma\ once}}
+\DoxyCodeLine{00002\ \textcolor{preprocessor}{\#include\ <sstream>}}
+\DoxyCodeLine{00003\ \textcolor{preprocessor}{\#include\ "{}ChargeurCOR.h"{}}}
+\DoxyCodeLine{00004\ \textcolor{preprocessor}{\#include\ "{}Segment.h"{}}}
+\DoxyCodeLine{00005\ }
+\DoxyCodeLine{00006\ \textcolor{keyword}{using\ namespace\ }std;}
+\DoxyCodeLine{00007\ }
+\DoxyCodeLine{00008\ \textcolor{keyword}{class\ }ChargeurSegment\ :\ \textcolor{keyword}{public}\ ChargeurCOR\ \{}
+\DoxyCodeLine{00009\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00010\ \ \ \ \ ChargeurSegment(ChargeurCOR\ *next\ =\ NULL)\ :\ ChargeurCOR(next)\ \{\}}
+\DoxyCodeLine{00011\ }
+\DoxyCodeLine{00012\ \ \ \ \ \doxymbox{\hyperlink{class_forme}{Forme}}*\ charger1(\textcolor{keyword}{const}\ \textcolor{keywordtype}{string}\ \&ligne,\ stack<FormeComposee*>\ \&pileFC)\textcolor{keyword}{\ const\ }\{}
+\DoxyCodeLine{00013\ \ \ \ \ \ \ \ \ istringstream\ iss(ligne);}
+\DoxyCodeLine{00014\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{string}\ type;}
+\DoxyCodeLine{00015\ \ \ \ \ \ \ \ \ iss\ >>\ type;}
+\DoxyCodeLine{00016\ }
+\DoxyCodeLine{00017\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (type\ !=\ \textcolor{stringliteral}{"{}SEGMENT"{}})\ \textcolor{keywordflow}{return}\ NULL;}
+\DoxyCodeLine{00018\ }
+\DoxyCodeLine{00019\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{double}\ ax,\ ay,\ bx,\ by;}
+\DoxyCodeLine{00020\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{int}\ couleur;}
+\DoxyCodeLine{00021\ \ \ \ \ \ \ \ \ iss\ >>\ ax\ >>\ ay\ >>\ bx\ >>\ by\ >>\ couleur;}
+\DoxyCodeLine{00022\ }
+\DoxyCodeLine{00023\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \textcolor{keyword}{new}\ \doxymbox{\hyperlink{class_segment}{Segment}}(}
+\DoxyCodeLine{00024\ \ \ \ \ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{class_vecteur2_d}{Vecteur2D}}(ax,\ ay),}
+\DoxyCodeLine{00025\ \ \ \ \ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{class_vecteur2_d}{Vecteur2D}}(bx,\ by),}
+\DoxyCodeLine{00026\ \ \ \ \ \ \ \ \ \ \ \ \ (Forme::ECouleur)couleur}
+\DoxyCodeLine{00027\ \ \ \ \ \ \ \ \ );}
+\DoxyCodeLine{00028\ \ \ \ \ \}}
+\DoxyCodeLine{00029\ \};}
+
+\end{DoxyCode}

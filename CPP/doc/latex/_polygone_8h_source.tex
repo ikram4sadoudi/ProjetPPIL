@@ -1,0 +1,66 @@
+\doxysection{Polygone.\+h}
+\hypertarget{_polygone_8h_source}{}\label{_polygone_8h_source}\index{CPP/include/Polygone.h@{CPP/include/Polygone.h}}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#pragma\ once}}
+\DoxyCodeLine{00002\ \textcolor{preprocessor}{\#include\ <vector>}}
+\DoxyCodeLine{00003\ \textcolor{preprocessor}{\#include\ "{}FormeSimple.h"{}}}
+\DoxyCodeLine{00004\ \textcolor{preprocessor}{\#include\ "{}FormeComposee.h"{}}}
+\DoxyCodeLine{00005\ }
+\DoxyCodeLine{00006\ \textcolor{keyword}{using\ namespace\ }std;}
+\DoxyCodeLine{00007\ }
+\DoxyCodeLine{00008\ \textcolor{keyword}{class\ }Polygone\ :\ \textcolor{keyword}{public}\ FormeSimple\ \{}
+\DoxyCodeLine{00009\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00010\ \ \ \ \ vector<Vecteur2D>\ Points;}
+\DoxyCodeLine{00011\ }
+\DoxyCodeLine{00012\ \ \ \ \ Polygone(\textcolor{keyword}{const}\ vector<Vecteur2D>\ \&points,}
+\DoxyCodeLine{00013\ \ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ ECouleur\ \&couleur\ =\ ECouleur::BLACK,}
+\DoxyCodeLine{00014\ \ \ \ \ \ \ \ \ \ \ \ \ \ FormeComposee\ *parent\ =\ NULL)}
+\DoxyCodeLine{00015\ \ \ \ \ \ \ \ \ :\ FormeSimple(couleur,\ parent),\ Points(points)}
+\DoxyCodeLine{00016\ \ \ \ \ \{\}}
+\DoxyCodeLine{00017\ }
+\DoxyCodeLine{00018\ \ \ \ \ \textcolor{comment}{//\ Formule\ du\ lacets}}
+\DoxyCodeLine{00019\ \ \ \ \ \textcolor{keywordtype}{double}\ aire()\textcolor{keyword}{\ const\ }\{}
+\DoxyCodeLine{00020\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{double}\ total\ =\ 0;}
+\DoxyCodeLine{00021\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{int}\ n\ =\ Points.size();}
+\DoxyCodeLine{00022\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keywordtype}{int}\ i\ =\ 0;\ i\ <\ n;\ i++)\ \{}
+\DoxyCodeLine{00023\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{int}\ j\ =\ (i\ +\ 1)\ \%\ n;}
+\DoxyCodeLine{00024\ \ \ \ \ \ \ \ \ \ \ \ \ total\ +=\ Points[i].Det(Points[j]);}
+\DoxyCodeLine{00025\ \ \ \ \ \ \ \ \ \}}
+\DoxyCodeLine{00026\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ 0.5\ *\ abs(total);}
+\DoxyCodeLine{00027\ \ \ \ \ \}}
+\DoxyCodeLine{00028\ }
+\DoxyCodeLine{00029\ \ \ \ \ \textcolor{keywordtype}{void}\ translater(\textcolor{keyword}{const}\ \doxymbox{\hyperlink{class_vecteur2_d}{Vecteur2D}}\ \&translation)\ \{}
+\DoxyCodeLine{00030\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{for}\ (\doxymbox{\hyperlink{class_vecteur2_d}{Vecteur2D}}\ \&p\ :\ Points)}
+\DoxyCodeLine{00031\ \ \ \ \ \ \ \ \ \ \ \ \ p\ +=\ translation;}
+\DoxyCodeLine{00032\ \ \ \ \ \}}
+\DoxyCodeLine{00033\ }
+\DoxyCodeLine{00034\ \ \ \ \ \textcolor{keywordtype}{void}\ homothetie(\textcolor{keyword}{const}\ \textcolor{keywordtype}{double}\ \&rapport,\ \textcolor{keyword}{const}\ \doxymbox{\hyperlink{class_vecteur2_d}{Vecteur2D}}\ \&pivot\ =\ Vecteur2D::Zero)\ \{}
+\DoxyCodeLine{00035\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{for}\ (\doxymbox{\hyperlink{class_vecteur2_d}{Vecteur2D}}\ \&p\ :\ Points)}
+\DoxyCodeLine{00036\ \ \ \ \ \ \ \ \ \ \ \ \ p\ =\ pivot\ +\ (p\ -\/\ pivot)\ *\ rapport;}
+\DoxyCodeLine{00037\ \ \ \ \ \}}
+\DoxyCodeLine{00038\ }
+\DoxyCodeLine{00039\ \ \ \ \ \textcolor{keywordtype}{void}\ rotation(\textcolor{keyword}{const}\ \textcolor{keywordtype}{double}\ \&angle,\ \textcolor{keyword}{const}\ \doxymbox{\hyperlink{class_vecteur2_d}{Vecteur2D}}\ \&pivot\ =\ Vecteur2D::Zero)\ \{}
+\DoxyCodeLine{00040\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{class_matrice22}{Matrice22}}\ rot\ =\ Matrice22::depuisRotation(angle);}
+\DoxyCodeLine{00041\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{for}\ (\doxymbox{\hyperlink{class_vecteur2_d}{Vecteur2D}}\ \&p\ :\ Points)}
+\DoxyCodeLine{00042\ \ \ \ \ \ \ \ \ \ \ \ \ p\ =\ pivot\ +\ rot\ *\ (p\ -\/\ pivot);}
+\DoxyCodeLine{00043\ \ \ \ \ \}}
+\DoxyCodeLine{00044\ }
+\DoxyCodeLine{00045\ \ \ \ \ \textcolor{keywordtype}{void}\ dessiner(\textcolor{keyword}{const}\ \doxymbox{\hyperlink{class_visiteur_framework}{VisiteurFramework}}\ *v)\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00046\ \ \ \ \ \textcolor{keywordtype}{void}\ sauvegarder(\textcolor{keyword}{const}\ \doxymbox{\hyperlink{class_visiteur_sauvegarde_forme}{VisiteurSauvegardeForme}}\ *v,\ ostream\ \&f)\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00047\ }
+\DoxyCodeLine{00048\ \ \ \ \ \doxymbox{\hyperlink{class_vecteur2_d}{Vecteur2D}}\ centroide()\textcolor{keyword}{\ const\ }\{}
+\DoxyCodeLine{00049\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{class_vecteur2_d}{Vecteur2D}}\ somme(0,\ 0);}
+\DoxyCodeLine{00050\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{for}\ (\textcolor{keyword}{const}\ \doxymbox{\hyperlink{class_vecteur2_d}{Vecteur2D}}\ \&p\ :\ Points)}
+\DoxyCodeLine{00051\ \ \ \ \ \ \ \ \ \ \ \ \ somme\ +=\ p;}
+\DoxyCodeLine{00052\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \doxymbox{\hyperlink{class_vecteur2_d}{Vecteur2D}}(somme.X\ /\ Points.size(),\ somme.Y\ /\ Points.size());}
+\DoxyCodeLine{00053\ \ \ \ \ \}}
+\DoxyCodeLine{00054\ }
+\DoxyCodeLine{00055\ \ \ \ \ \textcolor{keyword}{operator}\ string()\textcolor{keyword}{\ const\ }\{}
+\DoxyCodeLine{00056\ \ \ \ \ \ \ \ \ ostringstream\ os;}
+\DoxyCodeLine{00057\ \ \ \ \ \ \ \ \ os\ <<\ \textcolor{stringliteral}{"{}Polygone["{}}\ <<\ Points.size()\ <<\ \textcolor{stringliteral}{"{}\ points,\ Couleur="{}}\ <<\ Couleur\ <<\ \textcolor{stringliteral}{"{}]"{}};}
+\DoxyCodeLine{00058\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ os.str();}
+\DoxyCodeLine{00059\ \ \ \ \ \}}
+\DoxyCodeLine{00060\ \};}
+
+\end{DoxyCode}

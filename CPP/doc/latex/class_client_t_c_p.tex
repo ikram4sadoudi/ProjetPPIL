@@ -1,0 +1,44 @@
+\doxysection{Client\+TCP Class Reference}
+\hypertarget{class_client_t_c_p}{}\label{class_client_t_c_p}\index{ClientTCP@{ClientTCP}}
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{class_client_t_c_p_ad4c3b2d60a0129cfb91e632ba9f62639}\label{class_client_t_c_p_ad4c3b2d60a0129cfb91e632ba9f62639} 
+bool {\bfseries is\+Connected} () const
+\item 
+\Hypertarget{class_client_t_c_p_a9e12b870e5d957d603f849a1cc7d2328}\label{class_client_t_c_p_a9e12b870e5d957d603f849a1cc7d2328} 
+const string \& {\bfseries adresse} () const
+\item 
+\Hypertarget{class_client_t_c_p_a9c7499f37a73074078c52f255efb0f6d}\label{class_client_t_c_p_a9c7499f37a73074078c52f255efb0f6d} 
+short {\bfseries port} () const
+\item 
+\Hypertarget{class_client_t_c_p_af9a137fbef82c33a262bca175be01d73}\label{class_client_t_c_p_af9a137fbef82c33a262bca175be01d73} 
+void {\bfseries Connect} (const string \&adresse, const short \&port)
+\item 
+\Hypertarget{class_client_t_c_p_a90ee04d7a0d0721ed9b997ed9db35b32}\label{class_client_t_c_p_a90ee04d7a0d0721ed9b997ed9db35b32} 
+string {\bfseries Send} (const string \&message, bool await\+Response=false) const
+\item 
+\Hypertarget{class_client_t_c_p_a16275fe011f5907c620c64ce13266f05}\label{class_client_t_c_p_a16275fe011f5907c620c64ce13266f05} 
+void {\bfseries Disconnect} ()
+\item 
+\Hypertarget{class_client_t_c_p_a75b1f0bdb1644aaa80726e06d205dde2}\label{class_client_t_c_p_a75b1f0bdb1644aaa80726e06d205dde2} 
+{\bfseries operator string} () const
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Static Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{class_client_t_c_p_ad5028c9f53916425f8383a4a4b2e0e67}\label{class_client_t_c_p_ad5028c9f53916425f8383a4a4b2e0e67} 
+static \doxymbox{\hyperlink{class_client_t_c_p}{Client\+TCP}} \& {\bfseries get\+Client\+TCP} ()
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Friends}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{class_client_t_c_p_a04401c03092aee55a05952c7ad213536}\label{class_client_t_c_p_a04401c03092aee55a05952c7ad213536} 
+ostream \& {\bfseries operator$<$$<$} (ostream \&s, const \doxymbox{\hyperlink{class_client_t_c_p}{Client\+TCP}} \&c)
+\end{DoxyCompactItemize}
+
+
+The documentation for this class was generated from the following files:\+\begin{DoxyCompactItemize}
+\item 
+CPP/\+include/\+Client\+TCP.\+h\item 
+CPP/\+src/\+Client\+TCP.\+cpp\end{DoxyCompactItemize}

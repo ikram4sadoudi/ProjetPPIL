@@ -1,0 +1,90 @@
+\doxysection{Vecteur2\+D.\+h}
+\hypertarget{_vecteur2_d_8h_source}{}\label{_vecteur2_d_8h_source}\index{CPP/include/Vecteur2D.h@{CPP/include/Vecteur2D.h}}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#pragma\ once}}
+\DoxyCodeLine{00002\ \textcolor{preprocessor}{\#include\ <sstream>}}
+\DoxyCodeLine{00003\ \textcolor{preprocessor}{\#include\ <string>}}
+\DoxyCodeLine{00004\ \textcolor{preprocessor}{\#include\ <cmath>}}
+\DoxyCodeLine{00005\ }
+\DoxyCodeLine{00006\ \textcolor{keyword}{using\ namespace\ }std;}
+\DoxyCodeLine{00007\ }
+\DoxyCodeLine{00008\ \textcolor{keyword}{class\ }Vecteur2D\ \{}
+\DoxyCodeLine{00009\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00010\ \ \ \ \ \textcolor{keywordtype}{double}\ X;}
+\DoxyCodeLine{00011\ \ \ \ \ \textcolor{keywordtype}{double}\ Y;}
+\DoxyCodeLine{00012\ }
+\DoxyCodeLine{00013\ \ \ \ \ \textcolor{comment}{//\ Constructeur\ :\ \ x=0,\ y=0}}
+\DoxyCodeLine{00014\ \ \ \ \ \textcolor{keyword}{explicit}\ Vecteur2D(\textcolor{keyword}{const}\ \textcolor{keywordtype}{double}\ \&x\ =\ 0,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{double}\ \&y\ =\ 0)}
+\DoxyCodeLine{00015\ \ \ \ \ \ \ \ \ :\ X(x),\ Y(y)}
+\DoxyCodeLine{00016\ \ \ \ \ \{\}}
+\DoxyCodeLine{00017\ }
+\DoxyCodeLine{00018\ \ \ \ \ \textcolor{comment}{//\ Constantes\ utiles}}
+\DoxyCodeLine{00019\ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keyword}{const}\ Vecteur2D\ Zero;\ \ \textcolor{comment}{//\ (0,0)}}
+\DoxyCodeLine{00020\ \ \ \ \ \textcolor{keyword}{static}\ \textcolor{keyword}{const}\ Vecteur2D\ One;\ \ \ \textcolor{comment}{//\ (1,1)}}
+\DoxyCodeLine{00021\ }
+\DoxyCodeLine{00022\ \ \ \ \ \textcolor{comment}{//\ Addition\ de\ deux\ vect}}
+\DoxyCodeLine{00023\ \ \ \ \ \textcolor{keyword}{const}\ Vecteur2D\ operator+(\textcolor{keyword}{const}\ Vecteur2D\ \&v2)\textcolor{keyword}{\ const\ }\{}
+\DoxyCodeLine{00024\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ Vecteur2D(X\ +\ v2.X,\ Y\ +\ v2.Y);}
+\DoxyCodeLine{00025\ \ \ \ \ \}}
+\DoxyCodeLine{00026\ }
+\DoxyCodeLine{00027\ \ \ \ \ \textcolor{comment}{//\ Opposee\ d\ un\ vecteur}}
+\DoxyCodeLine{00028\ \ \ \ \ \textcolor{keyword}{const}\ Vecteur2D\ operator-\/()\textcolor{keyword}{\ const\ }\{}
+\DoxyCodeLine{00029\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ Vecteur2D(-\/X,\ -\/Y);}
+\DoxyCodeLine{00030\ \ \ \ \ \}}
+\DoxyCodeLine{00031\ }
+\DoxyCodeLine{00032\ \ \ \ \ \textcolor{comment}{//\ Soustractions}}
+\DoxyCodeLine{00033\ \ \ \ \ \textcolor{keyword}{const}\ Vecteur2D\ operator-\/(\textcolor{keyword}{const}\ Vecteur2D\ \&v2)\textcolor{keyword}{\ const\ }\{}
+\DoxyCodeLine{00034\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ *\textcolor{keyword}{this}\ +\ (-\/v2);}
+\DoxyCodeLine{00035\ \ \ \ \ \}}
+\DoxyCodeLine{00036\ }
+\DoxyCodeLine{00037\ \ \ \ \ \textcolor{comment}{//\ Multiplication\ par\ \ scalaire\ :\ vecteur\ *\ nombre}}
+\DoxyCodeLine{00038\ \ \ \ \ \textcolor{keyword}{const}\ Vecteur2D\ operator*(\textcolor{keyword}{const}\ \textcolor{keywordtype}{double}\ \&scalaire)\textcolor{keyword}{\ const\ }\{}
+\DoxyCodeLine{00039\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ Vecteur2D(scalaire\ *\ X,\ scalaire\ *\ Y);}
+\DoxyCodeLine{00040\ \ \ \ \ \}}
+\DoxyCodeLine{00041\ }
+\DoxyCodeLine{00042\ \ \ \ \ \textcolor{comment}{//\ Egalite\ =}}
+\DoxyCodeLine{00043\ \ \ \ \ \textcolor{keywordtype}{bool}\ operator==(\textcolor{keyword}{const}\ Vecteur2D\ \&v2)\textcolor{keyword}{\ const\ }\{}
+\DoxyCodeLine{00044\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ (X\ ==\ v2.X\ \&\&\ Y\ ==\ v2.Y);}
+\DoxyCodeLine{00045\ \ \ \ \ \}}
+\DoxyCodeLine{00046\ }
+\DoxyCodeLine{00047\ \ \ \ \ \textcolor{keywordtype}{bool}\ operator!=(\textcolor{keyword}{const}\ Vecteur2D\ \&v2)\textcolor{keyword}{\ const\ }\{}
+\DoxyCodeLine{00048\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ !(*\textcolor{keyword}{this}\ ==\ v2);}
+\DoxyCodeLine{00049\ \ \ \ \ \}}
+\DoxyCodeLine{00050\ }
+\DoxyCodeLine{00051\ \ \ \ \ \textcolor{comment}{//\ Conversion\ en\ string\ :\ (x,\ y)}}
+\DoxyCodeLine{00052\ \ \ \ \ \textcolor{keyword}{operator}\ string()\textcolor{keyword}{\ const\ }\{}
+\DoxyCodeLine{00053\ \ \ \ \ \ \ \ \ ostringstream\ os;}
+\DoxyCodeLine{00054\ \ \ \ \ \ \ \ \ os\ <<\ \textcolor{stringliteral}{"{}("{}}\ <<\ X\ <<\ \textcolor{stringliteral}{"{},\ "{}}\ <<\ Y\ <<\ \textcolor{stringliteral}{"{})"{}};}
+\DoxyCodeLine{00055\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ os.str();}
+\DoxyCodeLine{00056\ \ \ \ \ \}}
+\DoxyCodeLine{00057\ }
+\DoxyCodeLine{00058\ \ \ \ \ \textcolor{comment}{//\ Pour\ \ faire\ :\ cout\ <<\ monVecteur}}
+\DoxyCodeLine{00059\ \ \ \ \ \textcolor{keyword}{friend}\ ostream\&\ operator<<(ostream\&\ s,\ \textcolor{keyword}{const}\ Vecteur2D\ \&v)\ \{}
+\DoxyCodeLine{00060\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ s\ <<\ (string)v;}
+\DoxyCodeLine{00061\ \ \ \ \ \}}
+\DoxyCodeLine{00062\ }
+\DoxyCodeLine{00063\ \ \ \ \ \textcolor{comment}{//\ Pour\ \ faire\ :\ scalaire\ *\ vecteur\ (ordre\ inversé)}}
+\DoxyCodeLine{00064\ \ \ \ \ \textcolor{keyword}{friend}\ \textcolor{keyword}{const}\ Vecteur2D\ operator*(\textcolor{keyword}{const}\ \textcolor{keywordtype}{double}\ \&scalaire,\ \textcolor{keyword}{const}\ Vecteur2D\ \&v);}
+\DoxyCodeLine{00065\ }
+\DoxyCodeLine{00066\ \ \ \ \ \textcolor{comment}{//\ Determinant\ entre\ deux\ vecteurs}}
+\DoxyCodeLine{00067\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{double}\ Det(\textcolor{keyword}{const}\ Vecteur2D\ \&v2)\textcolor{keyword}{\ const\ }\{}
+\DoxyCodeLine{00068\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ X\ *\ v2.Y\ -\/\ Y\ *\ v2.X;}
+\DoxyCodeLine{00069\ \ \ \ \ \}}
+\DoxyCodeLine{00070\ }
+\DoxyCodeLine{00071\ \ \ \ \ \textcolor{comment}{//\ Additions\ sur\ place\ :\ a\ +=\ b}}
+\DoxyCodeLine{00072\ \ \ \ \ Vecteur2D\&\ operator+=(\textcolor{keyword}{const}\ Vecteur2D\ \&v2)\ \{}
+\DoxyCodeLine{00073\ \ \ \ \ \ \ \ \ X\ +=\ v2.X;}
+\DoxyCodeLine{00074\ \ \ \ \ \ \ \ \ Y\ +=\ v2.Y;}
+\DoxyCodeLine{00075\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ *\textcolor{keyword}{this};}
+\DoxyCodeLine{00076\ \ \ \ \ \}}
+\DoxyCodeLine{00077\ }
+\DoxyCodeLine{00078\ \ \ \ \ \textcolor{comment}{//\ Soustractions\ sur\ place\ :\ a\ -\/=\ b}}
+\DoxyCodeLine{00079\ \ \ \ \ Vecteur2D\&\ operator-\/=(\textcolor{keyword}{const}\ Vecteur2D\ \&v2)\ \{}
+\DoxyCodeLine{00080\ \ \ \ \ \ \ \ \ X\ -\/=\ v2.X;}
+\DoxyCodeLine{00081\ \ \ \ \ \ \ \ \ Y\ -\/=\ v2.Y;}
+\DoxyCodeLine{00082\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ *\textcolor{keyword}{this};}
+\DoxyCodeLine{00083\ \ \ \ \ \}}
+\DoxyCodeLine{00084\ \};}
+
+\end{DoxyCode}

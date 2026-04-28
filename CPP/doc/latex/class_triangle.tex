@@ -1,0 +1,175 @@
+\doxysection{Triangle Class Reference}
+\hypertarget{class_triangle}{}\label{class_triangle}\index{Triangle@{Triangle}}
+Inheritance diagram for Triangle:\+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[height=3.000000cm]{class_triangle}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{class_triangle_aa7f6135ce7f2ae31b5a1839346e29396}\label{class_triangle_aa7f6135ce7f2ae31b5a1839346e29396} 
+{\bfseries Triangle} (const \doxymbox{\hyperlink{class_vecteur2_d}{Vecteur2D}} \&a, const \doxymbox{\hyperlink{class_vecteur2_d}{Vecteur2D}} \&b, const \doxymbox{\hyperlink{class_vecteur2_d}{Vecteur2D}} \&c, const ECouleur \&couleur=ECouleur::\+\+BLACK, \doxymbox{\hyperlink{class_forme_composee}{Forme\+Composee}} \texorpdfstring{$\ast$}{*}parent=NULL)
+\item 
+double \doxymbox{\hyperlink{class_triangle_a8edf6c35fa9119352a90e51caf8ad9e8}{aire}} () const
+\item 
+void \doxymbox{\hyperlink{class_triangle_a4e2d8ddc427e45e77ec44dec02941070}{translater}} (const \doxymbox{\hyperlink{class_vecteur2_d}{Vecteur2D}} \&translation)
+\item 
+void \doxymbox{\hyperlink{class_triangle_a159d6b2631d324230d0854abb293c20c}{homothetie}} (const double \&rapport, const \doxymbox{\hyperlink{class_vecteur2_d}{Vecteur2D}} \&pivot=Vecteur2\+D::\+\+Zero)
+\item 
+void \doxymbox{\hyperlink{class_triangle_a2f006e6e0a32c0cb3790a6e84bd51462}{rotation}} (const double \&angle, const \doxymbox{\hyperlink{class_vecteur2_d}{Vecteur2D}} \&pivot=Vecteur2\+D::\+\+Zero)
+\item 
+void \doxymbox{\hyperlink{class_triangle_a93df0d609321d8c01bb36eb24431e928}{dessiner}} (const \doxymbox{\hyperlink{class_visiteur_framework}{Visiteur\+Framework}} \texorpdfstring{$\ast$}{*}v) const
+\item 
+void \doxymbox{\hyperlink{class_triangle_a555bd84aaac306f5e29c2e975052ec4c}{sauvegarder}} (const \doxymbox{\hyperlink{class_visiteur_sauvegarde_forme}{Visiteur\+Sauvegarde\+Forme}} \texorpdfstring{$\ast$}{*}v, ostream \&f) const
+\item 
+\doxymbox{\hyperlink{class_vecteur2_d}{Vecteur2D}} \doxymbox{\hyperlink{class_triangle_ae8516192ff4a9e5add6712592f978c45}{centroide}} () const
+\item 
+\doxymbox{\hyperlink{class_triangle_acd8612cc20ffb71e543944c869e4ab81}{operator string}} () const
+\end{DoxyCompactItemize}
+\doxysubsection*{Public Member Functions inherited from \doxymbox{\hyperlink{class_forme_simple}{Forme\+Simple}}}
+\begin{DoxyCompactItemize}
+\item 
+{\bfseries Forme\+Simple} (const ECouleur \&couleur, \doxymbox{\hyperlink{class_forme_composee}{Forme\+Composee}} \texorpdfstring{$\ast$}{*}parent=NULL)
+\end{DoxyCompactItemize}
+\doxysubsection*{Public Member Functions inherited from \doxymbox{\hyperlink{class_forme}{Forme}}}
+\begin{DoxyCompactItemize}
+\item 
+{\bfseries Forme} (const ECouleur \&couleur, \doxymbox{\hyperlink{class_forme_composee}{Forme\+Composee}} \texorpdfstring{$\ast$}{*}parent=NULL)
+\item 
+\doxymbox{\hyperlink{class_forme_composee}{Forme\+Composee}} \texorpdfstring{$\ast$}{*} {\bfseries Parent} () const
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Public Attributes}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{class_triangle_aa1b98872ec231ad655fdf71bfc2ebaa7}\label{class_triangle_aa1b98872ec231ad655fdf71bfc2ebaa7} 
+\doxymbox{\hyperlink{class_vecteur2_d}{Vecteur2D}} {\bfseries A}
+\item 
+\Hypertarget{class_triangle_afc751e5bf0720b08d5d49728e66c5fd7}\label{class_triangle_afc751e5bf0720b08d5d49728e66c5fd7} 
+\doxymbox{\hyperlink{class_vecteur2_d}{Vecteur2D}} {\bfseries B}
+\item 
+\Hypertarget{class_triangle_afff2715849374b1dd3e96c5942b949ef}\label{class_triangle_afff2715849374b1dd3e96c5942b949ef} 
+\doxymbox{\hyperlink{class_vecteur2_d}{Vecteur2D}} {\bfseries C}
+\end{DoxyCompactItemize}
+\doxysubsection*{Public Attributes inherited from \doxymbox{\hyperlink{class_forme}{Forme}}}
+\begin{DoxyCompactItemize}
+\item 
+ECouleur {\bfseries Couleur}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Additional Inherited Members}
+\doxysubsection*{Public Types inherited from \doxymbox{\hyperlink{class_forme}{Forme}}}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{class_forme_a3b1bd0507fc20a69e92796f7fb87b008}\label{class_forme_a3b1bd0507fc20a69e92796f7fb87b008} 
+enum {\bfseries ECouleur} \{ \newline
+{\bfseries BLACK} = 0
+, {\bfseries BLUE} = 1
+, {\bfseries RED} = 2
+, {\bfseries GREEN} = 3
+, \newline
+{\bfseries YELLOW} = 4
+, {\bfseries CYAN} = 5
+ \}
+\end{DoxyCompactItemize}
+\doxysubsection*{Static Public Member Functions inherited from \doxymbox{\hyperlink{class_forme}{Forme}}}
+\begin{DoxyCompactItemize}
+\item 
+static int {\bfseries charger} (ifstream \&f, vector$<$ \doxymbox{\hyperlink{class_forme}{Forme}} \texorpdfstring{$\ast$}{*} $>$ \&out)
+\end{DoxyCompactItemize}
+\doxysubsection*{Protected Member Functions inherited from \doxymbox{\hyperlink{class_forme}{Forme}}}
+\begin{DoxyCompactItemize}
+\item 
+void {\bfseries Parent} (\doxymbox{\hyperlink{class_forme_composee}{Forme\+Composee}} \texorpdfstring{$\ast$}{*}parent)
+\end{DoxyCompactItemize}
+
+
+\label{doc-func-members}
+\Hypertarget{class_triangle_doc-func-members}
+\doxysubsection{Member Function Documentation}
+\Hypertarget{class_triangle_a8edf6c35fa9119352a90e51caf8ad9e8}\index{Triangle@{Triangle}!aire@{aire}}
+\index{aire@{aire}!Triangle@{Triangle}}
+\doxysubsubsection{\texorpdfstring{aire()}{aire()}}
+{\footnotesize\ttfamily \label{class_triangle_a8edf6c35fa9119352a90e51caf8ad9e8} 
+double Triangle::\+aire (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [virtual]}}
+
+
+
+Implements \doxymbox{\hyperlink{class_forme}{Forme}}.
+
+\Hypertarget{class_triangle_ae8516192ff4a9e5add6712592f978c45}\index{Triangle@{Triangle}!centroide@{centroide}}
+\index{centroide@{centroide}!Triangle@{Triangle}}
+\doxysubsubsection{\texorpdfstring{centroide()}{centroide()}}
+{\footnotesize\ttfamily \label{class_triangle_ae8516192ff4a9e5add6712592f978c45} 
+\doxymbox{\hyperlink{class_vecteur2_d}{Vecteur2D}} Triangle::\+centroide (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [virtual]}}
+
+
+
+Implements \doxymbox{\hyperlink{class_forme}{Forme}}.
+
+\Hypertarget{class_triangle_a93df0d609321d8c01bb36eb24431e928}\index{Triangle@{Triangle}!dessiner@{dessiner}}
+\index{dessiner@{dessiner}!Triangle@{Triangle}}
+\doxysubsubsection{\texorpdfstring{dessiner()}{dessiner()}}
+{\footnotesize\ttfamily \label{class_triangle_a93df0d609321d8c01bb36eb24431e928} 
+void Triangle::\+dessiner (\begin{DoxyParamCaption}\item[{const \doxymbox{\hyperlink{class_visiteur_framework}{Visiteur\+Framework}} \texorpdfstring{$\ast$}{*}}]{v}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [virtual]}}
+
+
+
+Implements \doxymbox{\hyperlink{class_forme}{Forme}}.
+
+\Hypertarget{class_triangle_a159d6b2631d324230d0854abb293c20c}\index{Triangle@{Triangle}!homothetie@{homothetie}}
+\index{homothetie@{homothetie}!Triangle@{Triangle}}
+\doxysubsubsection{\texorpdfstring{homothetie()}{homothetie()}}
+{\footnotesize\ttfamily \label{class_triangle_a159d6b2631d324230d0854abb293c20c} 
+void Triangle::\+homothetie (\begin{DoxyParamCaption}\item[{const double \&}]{rapport}{, }\item[{const \doxymbox{\hyperlink{class_vecteur2_d}{Vecteur2D}} \&}]{pivot}{ = {\ttfamily Vecteur2D:\+:\+Zero}}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [virtual]}}
+
+
+
+Implements \doxymbox{\hyperlink{class_forme}{Forme}}.
+
+\Hypertarget{class_triangle_acd8612cc20ffb71e543944c869e4ab81}\index{Triangle@{Triangle}!operator string@{operator string}}
+\index{operator string@{operator string}!Triangle@{Triangle}}
+\doxysubsubsection{\texorpdfstring{operator string()}{operator string()}}
+{\footnotesize\ttfamily \label{class_triangle_acd8612cc20ffb71e543944c869e4ab81} 
+Triangle::\+operator string (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [virtual]}}
+
+
+
+Reimplemented from \doxymbox{\hyperlink{class_forme_simple}{Forme\+Simple}}.
+
+\Hypertarget{class_triangle_a2f006e6e0a32c0cb3790a6e84bd51462}\index{Triangle@{Triangle}!rotation@{rotation}}
+\index{rotation@{rotation}!Triangle@{Triangle}}
+\doxysubsubsection{\texorpdfstring{rotation()}{rotation()}}
+{\footnotesize\ttfamily \label{class_triangle_a2f006e6e0a32c0cb3790a6e84bd51462} 
+void Triangle::\+rotation (\begin{DoxyParamCaption}\item[{const double \&}]{angle}{, }\item[{const \doxymbox{\hyperlink{class_vecteur2_d}{Vecteur2D}} \&}]{pivot}{ = {\ttfamily Vecteur2D:\+:\+Zero}}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [virtual]}}
+
+
+
+Implements \doxymbox{\hyperlink{class_forme}{Forme}}.
+
+\Hypertarget{class_triangle_a555bd84aaac306f5e29c2e975052ec4c}\index{Triangle@{Triangle}!sauvegarder@{sauvegarder}}
+\index{sauvegarder@{sauvegarder}!Triangle@{Triangle}}
+\doxysubsubsection{\texorpdfstring{sauvegarder()}{sauvegarder()}}
+{\footnotesize\ttfamily \label{class_triangle_a555bd84aaac306f5e29c2e975052ec4c} 
+void Triangle::\+sauvegarder (\begin{DoxyParamCaption}\item[{const \doxymbox{\hyperlink{class_visiteur_sauvegarde_forme}{Visiteur\+Sauvegarde\+Forme}} \texorpdfstring{$\ast$}{*}}]{v}{, }\item[{ostream \&}]{f}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [virtual]}}
+
+
+
+Implements \doxymbox{\hyperlink{class_forme}{Forme}}.
+
+\Hypertarget{class_triangle_a4e2d8ddc427e45e77ec44dec02941070}\index{Triangle@{Triangle}!translater@{translater}}
+\index{translater@{translater}!Triangle@{Triangle}}
+\doxysubsubsection{\texorpdfstring{translater()}{translater()}}
+{\footnotesize\ttfamily \label{class_triangle_a4e2d8ddc427e45e77ec44dec02941070} 
+void Triangle::\+translater (\begin{DoxyParamCaption}\item[{const \doxymbox{\hyperlink{class_vecteur2_d}{Vecteur2D}} \&}]{translation}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [virtual]}}
+
+
+
+Implements \doxymbox{\hyperlink{class_forme}{Forme}}.
+
+
+
+The documentation for this class was generated from the following files:\+\begin{DoxyCompactItemize}
+\item 
+CPP/\+include/\+Triangle.\+h\item 
+CPP/\+src/\+Triangle.\+cpp\end{DoxyCompactItemize}

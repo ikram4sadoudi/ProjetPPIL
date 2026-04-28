@@ -1,0 +1,88 @@
+\doxysection{Forme\+Composee.\+h}
+\hypertarget{_forme_composee_8h_source}{}\label{_forme_composee_8h_source}\index{CPP/include/FormeComposee.h@{CPP/include/FormeComposee.h}}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#pragma\ once}}
+\DoxyCodeLine{00002\ \textcolor{preprocessor}{\#include\ <vector>}}
+\DoxyCodeLine{00003\ \textcolor{preprocessor}{\#include\ <string>}}
+\DoxyCodeLine{00004\ \textcolor{preprocessor}{\#include\ <sstream>}}
+\DoxyCodeLine{00005\ \textcolor{preprocessor}{\#include\ "{}Forme.h"{}}}
+\DoxyCodeLine{00006\ }
+\DoxyCodeLine{00007\ \textcolor{keyword}{using\ namespace\ }std;}
+\DoxyCodeLine{00008\ }
+\DoxyCodeLine{00009\ \textcolor{keyword}{class\ }FormeComposee\ :\ \textcolor{keyword}{public}\ Forme\ \{}
+\DoxyCodeLine{00010\ \textcolor{keyword}{private}:}
+\DoxyCodeLine{00011\ \ \ \ \ vector<Forme*>\ \_formes;}
+\DoxyCodeLine{00012\ }
+\DoxyCodeLine{00013\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00014\ \ \ \ \ \textcolor{comment}{//\ Constructeur}}
+\DoxyCodeLine{00015\ \ \ \ \ \textcolor{keyword}{explicit}\ FormeComposee(\textcolor{keyword}{const}\ ECouleur\ \&couleur\ =\ ECouleur::BLACK,}
+\DoxyCodeLine{00016\ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ \ FormeComposee\ *parent\ =\ NULL)}
+\DoxyCodeLine{00017\ \ \ \ \ \ \ \ \ :\ Forme(couleur,\ parent)}
+\DoxyCodeLine{00018\ \ \ \ \ \{\}}
+\DoxyCodeLine{00019\ }
+\DoxyCodeLine{00020\ \ \ \ \ \textcolor{comment}{//\ Destructeur\ :\ libere\ la\ memoire\ des\ formes\ enfants}}
+\DoxyCodeLine{00021\ \ \ \ \ \string~FormeComposee()\ \{}
+\DoxyCodeLine{00022\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{for}\ (Forme*\ f\ :\ \_formes)}
+\DoxyCodeLine{00023\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{delete}\ f;}
+\DoxyCodeLine{00024\ \ \ \ \ \ \ \ \ \_formes.clear();}
+\DoxyCodeLine{00025\ \ \ \ \ \}}
+\DoxyCodeLine{00026\ }
+\DoxyCodeLine{00027\ \ \ \ \ \textcolor{comment}{//\ Ajouter\ une\ formes\ dans\ le\ groupe}}
+\DoxyCodeLine{00028\ \ \ \ \ \textcolor{keywordtype}{void}\ ajouter(Forme*\ f)\ \{}
+\DoxyCodeLine{00029\ \ \ \ \ \ \ \ \ f-\/>Parent(\textcolor{keyword}{this});}
+\DoxyCodeLine{00030\ \ \ \ \ \ \ \ \ \_formes.push\_back(f);}
+\DoxyCodeLine{00031\ \ \ \ \ \}}
+\DoxyCodeLine{00032\ }
+\DoxyCodeLine{00033\ \ \ \ \ \textcolor{comment}{//\ Nombre\ de\ formes}}
+\DoxyCodeLine{00034\ \ \ \ \ \textcolor{keywordtype}{size\_t}\ size()\textcolor{keyword}{\ const\ }\{}
+\DoxyCodeLine{00035\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \_formes.size();}
+\DoxyCodeLine{00036\ \ \ \ \ \}}
+\DoxyCodeLine{00037\ }
+\DoxyCodeLine{00038\ \ \ \ \ \textcolor{comment}{//\ Accès\ aux\ formes\ (pour\ le\ visiteur)}}
+\DoxyCodeLine{00039\ \ \ \ \ \textcolor{keyword}{const}\ vector<Forme*>\&\ formes()\textcolor{keyword}{\ const\ }\{}
+\DoxyCodeLine{00040\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \_formes;}
+\DoxyCodeLine{00041\ \ \ \ \ \}}
+\DoxyCodeLine{00042\ }
+\DoxyCodeLine{00043\ \ \ \ \ \textcolor{comment}{//\ Implémentation\ des\ méthodes\ de\ Forme}}
+\DoxyCodeLine{00044\ \ \ \ \ \textcolor{keywordtype}{double}\ aire()\textcolor{keyword}{\ const\ }\{}
+\DoxyCodeLine{00045\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{double}\ total\ =\ 0;}
+\DoxyCodeLine{00046\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{double}\ ttl;}
+\DoxyCodeLine{00047\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{for}\ (Forme*\ f\ :\ \_formes)}
+\DoxyCodeLine{00048\ \ \ \ \ \ \ \ \ \ \ \ \ total\ +=\ f-\/>aire();}
+\DoxyCodeLine{00049\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ total;}
+\DoxyCodeLine{00050\ \ \ \ \ \}}
+\DoxyCodeLine{00051\ }
+\DoxyCodeLine{00052\ \ \ \ \ \textcolor{keywordtype}{void}\ translater(\textcolor{keyword}{const}\ \doxymbox{\hyperlink{class_vecteur2_d}{Vecteur2D}}\ \&translation)\ \{}
+\DoxyCodeLine{00053\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{for}\ (Forme*\ f\ :\ \_formes)}
+\DoxyCodeLine{00054\ \ \ \ \ \ \ \ \ \ \ \ \ f-\/>translater(translation);}
+\DoxyCodeLine{00055\ \ \ \ \ \}}
+\DoxyCodeLine{00056\ }
+\DoxyCodeLine{00057\ \ \ \ \ \textcolor{keywordtype}{void}\ homothetie(\textcolor{keyword}{const}\ \textcolor{keywordtype}{double}\ \&rapport,\ \textcolor{keyword}{const}\ \doxymbox{\hyperlink{class_vecteur2_d}{Vecteur2D}}\ \&pivot\ =\ Vecteur2D::Zero)\ \{}
+\DoxyCodeLine{00058\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{for}\ (Forme*\ f\ :\ \_formes)}
+\DoxyCodeLine{00059\ \ \ \ \ \ \ \ \ \ \ \ \ f-\/>homothetie(rapport,\ pivot);}
+\DoxyCodeLine{00060\ \ \ \ \ \}}
+\DoxyCodeLine{00061\ }
+\DoxyCodeLine{00062\ \ \ \ \ \textcolor{keywordtype}{void}\ rotation(\textcolor{keyword}{const}\ \textcolor{keywordtype}{double}\ \&angle,\ \textcolor{keyword}{const}\ \doxymbox{\hyperlink{class_vecteur2_d}{Vecteur2D}}\ \&pivot\ =\ Vecteur2D::Zero)\ \{}
+\DoxyCodeLine{00063\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{for}\ (Forme*\ f\ :\ \_formes)}
+\DoxyCodeLine{00064\ \ \ \ \ \ \ \ \ \ \ \ \ f-\/>rotation(angle,\ pivot);}
+\DoxyCodeLine{00065\ \ \ \ \ \}}
+\DoxyCodeLine{00066\ }
+\DoxyCodeLine{00067\ \ \ \ \ \textcolor{keywordtype}{void}\ dessiner(\textcolor{keyword}{const}\ \doxymbox{\hyperlink{class_visiteur_framework}{VisiteurFramework}}\ *v)\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00068\ \ \ \ \ \textcolor{keywordtype}{void}\ sauvegarder(\textcolor{keyword}{const}\ \doxymbox{\hyperlink{class_visiteur_sauvegarde_forme}{VisiteurSauvegardeForme}}\ *v,\ ostream\ \&f)\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00069\ }
+\DoxyCodeLine{00070\ \ \ \ \ \doxymbox{\hyperlink{class_vecteur2_d}{Vecteur2D}}\ centroide()\textcolor{keyword}{\ const\ }\{}
+\DoxyCodeLine{00071\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{class_vecteur2_d}{Vecteur2D}}\ somme(0,\ 0);}
+\DoxyCodeLine{00072\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{for}\ (Forme*\ f\ :\ \_formes)}
+\DoxyCodeLine{00073\ \ \ \ \ \ \ \ \ \ \ \ \ somme\ +=\ f-\/>centroide();}
+\DoxyCodeLine{00074\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \doxymbox{\hyperlink{class_vecteur2_d}{Vecteur2D}}(somme.X\ /\ \_formes.size(),\ somme.Y\ /\ \_formes.size());}
+\DoxyCodeLine{00075\ \ \ \ \ \}}
+\DoxyCodeLine{00076\ }
+\DoxyCodeLine{00077\ \ \ \ \ \textcolor{keyword}{operator}\ string()\textcolor{keyword}{\ const\ }\{}
+\DoxyCodeLine{00078\ \ \ \ \ \ \ \ \ ostringstream\ os;}
+\DoxyCodeLine{00079\ \ \ \ \ \ \ \ \ os\ <<\ \textcolor{stringliteral}{"{}FormeComposee["{}}\ <<\ \_formes.size()\ <<\ \textcolor{stringliteral}{"{}\ formes]"{}};}
+\DoxyCodeLine{00080\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ os.str();}
+\DoxyCodeLine{00081\ \ \ \ \ \}}
+\DoxyCodeLine{00082\ \};}
+
+\end{DoxyCode}

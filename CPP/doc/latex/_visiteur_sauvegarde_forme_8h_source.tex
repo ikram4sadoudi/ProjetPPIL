@@ -1,0 +1,26 @@
+\doxysection{Visiteur\+Sauvegarde\+Forme.\+h}
+\hypertarget{_visiteur_sauvegarde_forme_8h_source}{}\label{_visiteur_sauvegarde_forme_8h_source}\index{CPP/include/VisiteurSauvegardeForme.h@{CPP/include/VisiteurSauvegardeForme.h}}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#pragma\ once}}
+\DoxyCodeLine{00002\ \textcolor{preprocessor}{\#include\ <iostream>}}
+\DoxyCodeLine{00003\ \textcolor{keyword}{using\ namespace\ }std;}
+\DoxyCodeLine{00004\ }
+\DoxyCodeLine{00005\ \textcolor{keyword}{class\ }\doxymbox{\hyperlink{class_cercle}{Cercle}};}
+\DoxyCodeLine{00006\ \textcolor{keyword}{class\ }\doxymbox{\hyperlink{class_forme_composee}{FormeComposee}};}
+\DoxyCodeLine{00007\ \textcolor{keyword}{class\ }\doxymbox{\hyperlink{class_polygone}{Polygone}};}
+\DoxyCodeLine{00008\ \textcolor{keyword}{class\ }\doxymbox{\hyperlink{class_segment}{Segment}};}
+\DoxyCodeLine{00009\ \textcolor{keyword}{class\ }\doxymbox{\hyperlink{class_triangle}{Triangle}};}
+\DoxyCodeLine{00010\ }
+\DoxyCodeLine{00011\ \textcolor{keyword}{class\ }\doxymbox{\hyperlink{class_visiteur_sauvegarde_forme}{VisiteurSauvegardeForme}}\ \{}
+\DoxyCodeLine{00012\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00013\ \ \ \ \ \textcolor{keyword}{virtual}\ \doxymbox{\hyperlink{class_visiteur_sauvegarde_forme}{\string~VisiteurSauvegardeForme}}()\ \{\}}
+\DoxyCodeLine{00014\ }
+\DoxyCodeLine{00015\ \ \ \ \ \textcolor{keyword}{virtual}\ \textcolor{keywordtype}{void}\ visite(\textcolor{keyword}{const}\ \doxymbox{\hyperlink{class_cercle}{Cercle}}\ *c,\ ostream\ \&f)\ \textcolor{keyword}{const}\ =\ 0;}
+\DoxyCodeLine{00016\ \ \ \ \ \textcolor{keyword}{virtual}\ \textcolor{keywordtype}{void}\ visite(\textcolor{keyword}{const}\ \doxymbox{\hyperlink{class_forme_composee}{FormeComposee}}\ *fc,\ ostream\ \&f)\ \textcolor{keyword}{const}\ =\ 0;}
+\DoxyCodeLine{00017\ \ \ \ \ \textcolor{keyword}{virtual}\ \textcolor{keywordtype}{void}\ visite(\textcolor{keyword}{const}\ \doxymbox{\hyperlink{class_polygone}{Polygone}}\ *p,\ ostream\ \&f)\ \textcolor{keyword}{const}\ =\ 0;}
+\DoxyCodeLine{00018\ \ \ \ \ \textcolor{keyword}{virtual}\ \textcolor{keywordtype}{void}\ visite(\textcolor{keyword}{const}\ \doxymbox{\hyperlink{class_segment}{Segment}}\ *s,\ ostream\ \&f)\ \textcolor{keyword}{const}\ =\ 0;}
+\DoxyCodeLine{00019\ \ \ \ \ \textcolor{keyword}{virtual}\ \textcolor{keywordtype}{void}\ visite(\textcolor{keyword}{const}\ \doxymbox{\hyperlink{class_triangle}{Triangle}}\ *t,\ ostream\ \&f)\ \textcolor{keyword}{const}\ =\ 0;}
+\DoxyCodeLine{00020\ \};}
+
+\end{DoxyCode}

@@ -1,0 +1,56 @@
+\doxysection{Segment.\+h}
+\hypertarget{_segment_8h_source}{}\label{_segment_8h_source}\index{CPP/include/Segment.h@{CPP/include/Segment.h}}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#pragma\ once}}
+\DoxyCodeLine{00002\ \textcolor{preprocessor}{\#include\ "{}FormeSimple.h"{}}}
+\DoxyCodeLine{00003\ \textcolor{preprocessor}{\#include\ "{}FormeComposee.h"{}}}
+\DoxyCodeLine{00004\ }
+\DoxyCodeLine{00005\ \textcolor{keyword}{using\ namespace\ }std;}
+\DoxyCodeLine{00006\ }
+\DoxyCodeLine{00007\ \textcolor{keyword}{class\ }Segment\ :\ \textcolor{keyword}{public}\ FormeSimple\ \{}
+\DoxyCodeLine{00008\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00009\ \ \ \ \ \doxymbox{\hyperlink{class_vecteur2_d}{Vecteur2D}}\ A;}
+\DoxyCodeLine{00010\ \ \ \ \ \doxymbox{\hyperlink{class_vecteur2_d}{Vecteur2D}}\ B;}
+\DoxyCodeLine{00011\ }
+\DoxyCodeLine{00012\ \ \ \ \ Segment(\textcolor{keyword}{const}\ \doxymbox{\hyperlink{class_vecteur2_d}{Vecteur2D}}\ \&a,\ \textcolor{keyword}{const}\ \doxymbox{\hyperlink{class_vecteur2_d}{Vecteur2D}}\ \&b,}
+\DoxyCodeLine{00013\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keyword}{const}\ ECouleur\ \&couleur\ =\ ECouleur::BLACK,}
+\DoxyCodeLine{00014\ \ \ \ \ \ \ \ \ \ \ \ \ FormeComposee\ *parent\ =\ NULL)}
+\DoxyCodeLine{00015\ \ \ \ \ \ \ \ \ :\ FormeSimple(couleur,\ parent),\ A(a),\ B(b)}
+\DoxyCodeLine{00016\ \ \ \ \ \{\}}
+\DoxyCodeLine{00017\ }
+\DoxyCodeLine{00018\ \ \ \ \ \textcolor{comment}{//\ Un\ segment\ a\ un\ aire\ nul}}
+\DoxyCodeLine{00019\ \ \ \ \ \textcolor{keywordtype}{double}\ aire()\textcolor{keyword}{\ const\ }\{\ \textcolor{keywordflow}{return}\ 0;\ \}}
+\DoxyCodeLine{00020\ }
+\DoxyCodeLine{00021\ \ \ \ \ \textcolor{keywordtype}{void}\ translater(\textcolor{keyword}{const}\ \doxymbox{\hyperlink{class_vecteur2_d}{Vecteur2D}}\ \&translation)\ \{}
+\DoxyCodeLine{00022\ \ \ \ \ \ \ \ \ A\ +=\ translation;}
+\DoxyCodeLine{00023\ \ \ \ \ \ \ \ \ B\ +=\ translation;}
+\DoxyCodeLine{00024\ \ \ \ \ \}}
+\DoxyCodeLine{00025\ }
+\DoxyCodeLine{00026\ \ \ \ \ \textcolor{keywordtype}{void}\ homothetie(\textcolor{keyword}{const}\ \textcolor{keywordtype}{double}\ \&rapport,\ \textcolor{keyword}{const}\ \doxymbox{\hyperlink{class_vecteur2_d}{Vecteur2D}}\ \&pivot\ =\ Vecteur2D::Zero)\ \{}
+\DoxyCodeLine{00027\ \ \ \ \ \ \ \ \ A\ =\ pivot\ +\ (A\ -\/\ pivot)\ *\ rapport;}
+\DoxyCodeLine{00028\ \ \ \ \ \ \ \ \ B\ =\ pivot\ +\ (B\ -\/\ pivot)\ *\ rapport;}
+\DoxyCodeLine{00029\ \ \ \ \ \}}
+\DoxyCodeLine{00030\ }
+\DoxyCodeLine{00031\ \ \ \ \ \textcolor{keywordtype}{void}\ rotation(\textcolor{keyword}{const}\ \textcolor{keywordtype}{double}\ \&angle,\ \textcolor{keyword}{const}\ \doxymbox{\hyperlink{class_vecteur2_d}{Vecteur2D}}\ \&pivot\ =\ Vecteur2D::Zero)\ \{}
+\DoxyCodeLine{00032\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{class_matrice22}{Matrice22}}\ rot\ =\ Matrice22::depuisRotation(angle);}
+\DoxyCodeLine{00033\ \ \ \ \ \ \ \ \ A\ =\ pivot\ +\ rot\ *\ (A\ -\/\ pivot);}
+\DoxyCodeLine{00034\ \ \ \ \ \ \ \ \ B\ =\ pivot\ +\ rot\ *\ (B\ -\/\ pivot);}
+\DoxyCodeLine{00035\ \ \ \ \ \}}
+\DoxyCodeLine{00036\ }
+\DoxyCodeLine{00037\ \ \ \ \ \textcolor{keywordtype}{void}\ dessiner(\textcolor{keyword}{const}\ \doxymbox{\hyperlink{class_visiteur_framework}{VisiteurFramework}}\ *v)\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00038\ \ \ \ \ \textcolor{keywordtype}{void}\ sauvegarder(\textcolor{keyword}{const}\ \doxymbox{\hyperlink{class_visiteur_sauvegarde_forme}{VisiteurSauvegardeForme}}\ *v,\ ostream\ \&f)\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00039\ }
+\DoxyCodeLine{00040\ \ \ \ \ \doxymbox{\hyperlink{class_vecteur2_d}{Vecteur2D}}\ centroide()\textcolor{keyword}{\ const\ }\{}
+\DoxyCodeLine{00041\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ \doxymbox{\hyperlink{class_vecteur2_d}{Vecteur2D}}((A.X\ +\ B.X)\ /\ 2,\ (A.Y\ +\ B.Y)\ /\ 2);}
+\DoxyCodeLine{00042\ \ \ \ \ \}}
+\DoxyCodeLine{00043\ }
+\DoxyCodeLine{00044\ \ \ \ \ \textcolor{keyword}{operator}\ string()\textcolor{keyword}{\ const\ }\{}
+\DoxyCodeLine{00045\ \ \ \ \ \ \ \ \ ostringstream\ os;}
+\DoxyCodeLine{00046\ \ \ \ \ \ \ \ \ os\ <<\ \textcolor{stringliteral}{"{}Segment[A="{}}\ <<\ A\ <<\ \textcolor{stringliteral}{"{},\ B="{}}\ <<\ B}
+\DoxyCodeLine{00047\ \ \ \ \ \ \ \ \ \ \ \ <<\ \textcolor{stringliteral}{"{},\ Couleur="{}}\ <<\ Couleur\ <<\ \textcolor{stringliteral}{"{}]"{}};}
+\DoxyCodeLine{00048\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ os.str();}
+\DoxyCodeLine{00049\ \ \ \ \ \}}
+\DoxyCodeLine{00050\ \};}
+
+\end{DoxyCode}

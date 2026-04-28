@@ -1,0 +1,169 @@
+\doxysection{Polygone Class Reference}
+\hypertarget{class_polygone}{}\label{class_polygone}\index{Polygone@{Polygone}}
+Inheritance diagram for Polygone:\+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[height=3.000000cm]{class_polygone}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{class_polygone_ae4daeb390405a267fcc7c66e42478ea0}\label{class_polygone_ae4daeb390405a267fcc7c66e42478ea0} 
+{\bfseries Polygone} (const vector$<$ \doxymbox{\hyperlink{class_vecteur2_d}{Vecteur2D}} $>$ \&points, const ECouleur \&couleur=ECouleur::\+\+BLACK, \doxymbox{\hyperlink{class_forme_composee}{Forme\+Composee}} \texorpdfstring{$\ast$}{*}parent=NULL)
+\item 
+double \doxymbox{\hyperlink{class_polygone_af47281fc63430021fbb1e33ee3e4baab}{aire}} () const
+\item 
+void \doxymbox{\hyperlink{class_polygone_a2d655f602f282bc141556739a8906282}{translater}} (const \doxymbox{\hyperlink{class_vecteur2_d}{Vecteur2D}} \&translation)
+\item 
+void \doxymbox{\hyperlink{class_polygone_a159eea2f6909202959f2f8639b4f5b99}{homothetie}} (const double \&rapport, const \doxymbox{\hyperlink{class_vecteur2_d}{Vecteur2D}} \&pivot=Vecteur2\+D::\+\+Zero)
+\item 
+void \doxymbox{\hyperlink{class_polygone_ac7ffe3d140da8cabab0682d4afcf75cf}{rotation}} (const double \&angle, const \doxymbox{\hyperlink{class_vecteur2_d}{Vecteur2D}} \&pivot=Vecteur2\+D::\+\+Zero)
+\item 
+void \doxymbox{\hyperlink{class_polygone_a83f276fc73d774b3214338286e97a741}{dessiner}} (const \doxymbox{\hyperlink{class_visiteur_framework}{Visiteur\+Framework}} \texorpdfstring{$\ast$}{*}v) const
+\item 
+void \doxymbox{\hyperlink{class_polygone_a149ff786702300eea4423d1fcd976db9}{sauvegarder}} (const \doxymbox{\hyperlink{class_visiteur_sauvegarde_forme}{Visiteur\+Sauvegarde\+Forme}} \texorpdfstring{$\ast$}{*}v, ostream \&f) const
+\item 
+\doxymbox{\hyperlink{class_vecteur2_d}{Vecteur2D}} \doxymbox{\hyperlink{class_polygone_a247ce71fc383124d05439c86012dbf47}{centroide}} () const
+\item 
+\doxymbox{\hyperlink{class_polygone_abd801a84b5306df8021f1571d82deafd}{operator string}} () const
+\end{DoxyCompactItemize}
+\doxysubsection*{Public Member Functions inherited from \doxymbox{\hyperlink{class_forme_simple}{Forme\+Simple}}}
+\begin{DoxyCompactItemize}
+\item 
+{\bfseries Forme\+Simple} (const ECouleur \&couleur, \doxymbox{\hyperlink{class_forme_composee}{Forme\+Composee}} \texorpdfstring{$\ast$}{*}parent=NULL)
+\end{DoxyCompactItemize}
+\doxysubsection*{Public Member Functions inherited from \doxymbox{\hyperlink{class_forme}{Forme}}}
+\begin{DoxyCompactItemize}
+\item 
+{\bfseries Forme} (const ECouleur \&couleur, \doxymbox{\hyperlink{class_forme_composee}{Forme\+Composee}} \texorpdfstring{$\ast$}{*}parent=NULL)
+\item 
+\doxymbox{\hyperlink{class_forme_composee}{Forme\+Composee}} \texorpdfstring{$\ast$}{*} {\bfseries Parent} () const
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Public Attributes}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{class_polygone_aa63b7deb2371259dea1f75a8a5176473}\label{class_polygone_aa63b7deb2371259dea1f75a8a5176473} 
+vector$<$ \doxymbox{\hyperlink{class_vecteur2_d}{Vecteur2D}} $>$ {\bfseries Points}
+\end{DoxyCompactItemize}
+\doxysubsection*{Public Attributes inherited from \doxymbox{\hyperlink{class_forme}{Forme}}}
+\begin{DoxyCompactItemize}
+\item 
+ECouleur {\bfseries Couleur}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Additional Inherited Members}
+\doxysubsection*{Public Types inherited from \doxymbox{\hyperlink{class_forme}{Forme}}}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{class_forme_a3b1bd0507fc20a69e92796f7fb87b008}\label{class_forme_a3b1bd0507fc20a69e92796f7fb87b008} 
+enum {\bfseries ECouleur} \{ \newline
+{\bfseries BLACK} = 0
+, {\bfseries BLUE} = 1
+, {\bfseries RED} = 2
+, {\bfseries GREEN} = 3
+, \newline
+{\bfseries YELLOW} = 4
+, {\bfseries CYAN} = 5
+ \}
+\end{DoxyCompactItemize}
+\doxysubsection*{Static Public Member Functions inherited from \doxymbox{\hyperlink{class_forme}{Forme}}}
+\begin{DoxyCompactItemize}
+\item 
+static int {\bfseries charger} (ifstream \&f, vector$<$ \doxymbox{\hyperlink{class_forme}{Forme}} \texorpdfstring{$\ast$}{*} $>$ \&out)
+\end{DoxyCompactItemize}
+\doxysubsection*{Protected Member Functions inherited from \doxymbox{\hyperlink{class_forme}{Forme}}}
+\begin{DoxyCompactItemize}
+\item 
+void {\bfseries Parent} (\doxymbox{\hyperlink{class_forme_composee}{Forme\+Composee}} \texorpdfstring{$\ast$}{*}parent)
+\end{DoxyCompactItemize}
+
+
+\label{doc-func-members}
+\Hypertarget{class_polygone_doc-func-members}
+\doxysubsection{Member Function Documentation}
+\Hypertarget{class_polygone_af47281fc63430021fbb1e33ee3e4baab}\index{Polygone@{Polygone}!aire@{aire}}
+\index{aire@{aire}!Polygone@{Polygone}}
+\doxysubsubsection{\texorpdfstring{aire()}{aire()}}
+{\footnotesize\ttfamily \label{class_polygone_af47281fc63430021fbb1e33ee3e4baab} 
+double Polygone::\+aire (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [virtual]}}
+
+
+
+Implements \doxymbox{\hyperlink{class_forme}{Forme}}.
+
+\Hypertarget{class_polygone_a247ce71fc383124d05439c86012dbf47}\index{Polygone@{Polygone}!centroide@{centroide}}
+\index{centroide@{centroide}!Polygone@{Polygone}}
+\doxysubsubsection{\texorpdfstring{centroide()}{centroide()}}
+{\footnotesize\ttfamily \label{class_polygone_a247ce71fc383124d05439c86012dbf47} 
+\doxymbox{\hyperlink{class_vecteur2_d}{Vecteur2D}} Polygone::\+centroide (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [virtual]}}
+
+
+
+Implements \doxymbox{\hyperlink{class_forme}{Forme}}.
+
+\Hypertarget{class_polygone_a83f276fc73d774b3214338286e97a741}\index{Polygone@{Polygone}!dessiner@{dessiner}}
+\index{dessiner@{dessiner}!Polygone@{Polygone}}
+\doxysubsubsection{\texorpdfstring{dessiner()}{dessiner()}}
+{\footnotesize\ttfamily \label{class_polygone_a83f276fc73d774b3214338286e97a741} 
+void Polygone::\+dessiner (\begin{DoxyParamCaption}\item[{const \doxymbox{\hyperlink{class_visiteur_framework}{Visiteur\+Framework}} \texorpdfstring{$\ast$}{*}}]{v}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [virtual]}}
+
+
+
+Implements \doxymbox{\hyperlink{class_forme}{Forme}}.
+
+\Hypertarget{class_polygone_a159eea2f6909202959f2f8639b4f5b99}\index{Polygone@{Polygone}!homothetie@{homothetie}}
+\index{homothetie@{homothetie}!Polygone@{Polygone}}
+\doxysubsubsection{\texorpdfstring{homothetie()}{homothetie()}}
+{\footnotesize\ttfamily \label{class_polygone_a159eea2f6909202959f2f8639b4f5b99} 
+void Polygone::\+homothetie (\begin{DoxyParamCaption}\item[{const double \&}]{rapport}{, }\item[{const \doxymbox{\hyperlink{class_vecteur2_d}{Vecteur2D}} \&}]{pivot}{ = {\ttfamily Vecteur2D:\+:\+Zero}}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [virtual]}}
+
+
+
+Implements \doxymbox{\hyperlink{class_forme}{Forme}}.
+
+\Hypertarget{class_polygone_abd801a84b5306df8021f1571d82deafd}\index{Polygone@{Polygone}!operator string@{operator string}}
+\index{operator string@{operator string}!Polygone@{Polygone}}
+\doxysubsubsection{\texorpdfstring{operator string()}{operator string()}}
+{\footnotesize\ttfamily \label{class_polygone_abd801a84b5306df8021f1571d82deafd} 
+Polygone::\+operator string (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [virtual]}}
+
+
+
+Reimplemented from \doxymbox{\hyperlink{class_forme_simple}{Forme\+Simple}}.
+
+\Hypertarget{class_polygone_ac7ffe3d140da8cabab0682d4afcf75cf}\index{Polygone@{Polygone}!rotation@{rotation}}
+\index{rotation@{rotation}!Polygone@{Polygone}}
+\doxysubsubsection{\texorpdfstring{rotation()}{rotation()}}
+{\footnotesize\ttfamily \label{class_polygone_ac7ffe3d140da8cabab0682d4afcf75cf} 
+void Polygone::\+rotation (\begin{DoxyParamCaption}\item[{const double \&}]{angle}{, }\item[{const \doxymbox{\hyperlink{class_vecteur2_d}{Vecteur2D}} \&}]{pivot}{ = {\ttfamily Vecteur2D:\+:\+Zero}}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [virtual]}}
+
+
+
+Implements \doxymbox{\hyperlink{class_forme}{Forme}}.
+
+\Hypertarget{class_polygone_a149ff786702300eea4423d1fcd976db9}\index{Polygone@{Polygone}!sauvegarder@{sauvegarder}}
+\index{sauvegarder@{sauvegarder}!Polygone@{Polygone}}
+\doxysubsubsection{\texorpdfstring{sauvegarder()}{sauvegarder()}}
+{\footnotesize\ttfamily \label{class_polygone_a149ff786702300eea4423d1fcd976db9} 
+void Polygone::\+sauvegarder (\begin{DoxyParamCaption}\item[{const \doxymbox{\hyperlink{class_visiteur_sauvegarde_forme}{Visiteur\+Sauvegarde\+Forme}} \texorpdfstring{$\ast$}{*}}]{v}{, }\item[{ostream \&}]{f}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [virtual]}}
+
+
+
+Implements \doxymbox{\hyperlink{class_forme}{Forme}}.
+
+\Hypertarget{class_polygone_a2d655f602f282bc141556739a8906282}\index{Polygone@{Polygone}!translater@{translater}}
+\index{translater@{translater}!Polygone@{Polygone}}
+\doxysubsubsection{\texorpdfstring{translater()}{translater()}}
+{\footnotesize\ttfamily \label{class_polygone_a2d655f602f282bc141556739a8906282} 
+void Polygone::\+translater (\begin{DoxyParamCaption}\item[{const \doxymbox{\hyperlink{class_vecteur2_d}{Vecteur2D}} \&}]{translation}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [virtual]}}
+
+
+
+Implements \doxymbox{\hyperlink{class_forme}{Forme}}.
+
+
+
+The documentation for this class was generated from the following files:\+\begin{DoxyCompactItemize}
+\item 
+CPP/\+include/\+Polygone.\+h\item 
+CPP/\+src/\+Polygone.\+cpp\end{DoxyCompactItemize}

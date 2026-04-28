@@ -1,0 +1,172 @@
+\doxysection{Segment Class Reference}
+\hypertarget{class_segment}{}\label{class_segment}\index{Segment@{Segment}}
+Inheritance diagram for Segment:\+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[height=3.000000cm]{class_segment}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{class_segment_a55e6c9fd04dd31de6fc7abc459af6675}\label{class_segment_a55e6c9fd04dd31de6fc7abc459af6675} 
+{\bfseries Segment} (const \doxymbox{\hyperlink{class_vecteur2_d}{Vecteur2D}} \&a, const \doxymbox{\hyperlink{class_vecteur2_d}{Vecteur2D}} \&b, const ECouleur \&couleur=ECouleur::\+\+BLACK, \doxymbox{\hyperlink{class_forme_composee}{Forme\+Composee}} \texorpdfstring{$\ast$}{*}parent=NULL)
+\item 
+double \doxymbox{\hyperlink{class_segment_a7e0ed0f158f9fce3e9c0ad6fdde5b29d}{aire}} () const
+\item 
+void \doxymbox{\hyperlink{class_segment_a1526de395fc0428f27de15a24fae20e0}{translater}} (const \doxymbox{\hyperlink{class_vecteur2_d}{Vecteur2D}} \&translation)
+\item 
+void \doxymbox{\hyperlink{class_segment_a65056e7e5886b1993696688d832523e3}{homothetie}} (const double \&rapport, const \doxymbox{\hyperlink{class_vecteur2_d}{Vecteur2D}} \&pivot=Vecteur2\+D::\+\+Zero)
+\item 
+void \doxymbox{\hyperlink{class_segment_ad1d42dc4db090e1108dd14c29a8d19f6}{rotation}} (const double \&angle, const \doxymbox{\hyperlink{class_vecteur2_d}{Vecteur2D}} \&pivot=Vecteur2\+D::\+\+Zero)
+\item 
+void \doxymbox{\hyperlink{class_segment_a41e69a48e6318f638c1d21d4a6e35c26}{dessiner}} (const \doxymbox{\hyperlink{class_visiteur_framework}{Visiteur\+Framework}} \texorpdfstring{$\ast$}{*}v) const
+\item 
+void \doxymbox{\hyperlink{class_segment_ae306fa779dd65ae6a44ef205403ae120}{sauvegarder}} (const \doxymbox{\hyperlink{class_visiteur_sauvegarde_forme}{Visiteur\+Sauvegarde\+Forme}} \texorpdfstring{$\ast$}{*}v, ostream \&f) const
+\item 
+\doxymbox{\hyperlink{class_vecteur2_d}{Vecteur2D}} \doxymbox{\hyperlink{class_segment_a3db7b28c8101f0fe1da4ec1beed64fbd}{centroide}} () const
+\item 
+\doxymbox{\hyperlink{class_segment_a28b3be893a35a0d73574354752c147fd}{operator string}} () const
+\end{DoxyCompactItemize}
+\doxysubsection*{Public Member Functions inherited from \doxymbox{\hyperlink{class_forme_simple}{Forme\+Simple}}}
+\begin{DoxyCompactItemize}
+\item 
+{\bfseries Forme\+Simple} (const ECouleur \&couleur, \doxymbox{\hyperlink{class_forme_composee}{Forme\+Composee}} \texorpdfstring{$\ast$}{*}parent=NULL)
+\end{DoxyCompactItemize}
+\doxysubsection*{Public Member Functions inherited from \doxymbox{\hyperlink{class_forme}{Forme}}}
+\begin{DoxyCompactItemize}
+\item 
+{\bfseries Forme} (const ECouleur \&couleur, \doxymbox{\hyperlink{class_forme_composee}{Forme\+Composee}} \texorpdfstring{$\ast$}{*}parent=NULL)
+\item 
+\doxymbox{\hyperlink{class_forme_composee}{Forme\+Composee}} \texorpdfstring{$\ast$}{*} {\bfseries Parent} () const
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Public Attributes}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{class_segment_aff58fc595abd62dbdeceeedfc539ba2c}\label{class_segment_aff58fc595abd62dbdeceeedfc539ba2c} 
+\doxymbox{\hyperlink{class_vecteur2_d}{Vecteur2D}} {\bfseries A}
+\item 
+\Hypertarget{class_segment_a61e2358e3ce685048252246037e63af6}\label{class_segment_a61e2358e3ce685048252246037e63af6} 
+\doxymbox{\hyperlink{class_vecteur2_d}{Vecteur2D}} {\bfseries B}
+\end{DoxyCompactItemize}
+\doxysubsection*{Public Attributes inherited from \doxymbox{\hyperlink{class_forme}{Forme}}}
+\begin{DoxyCompactItemize}
+\item 
+ECouleur {\bfseries Couleur}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Additional Inherited Members}
+\doxysubsection*{Public Types inherited from \doxymbox{\hyperlink{class_forme}{Forme}}}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{class_forme_a3b1bd0507fc20a69e92796f7fb87b008}\label{class_forme_a3b1bd0507fc20a69e92796f7fb87b008} 
+enum {\bfseries ECouleur} \{ \newline
+{\bfseries BLACK} = 0
+, {\bfseries BLUE} = 1
+, {\bfseries RED} = 2
+, {\bfseries GREEN} = 3
+, \newline
+{\bfseries YELLOW} = 4
+, {\bfseries CYAN} = 5
+ \}
+\end{DoxyCompactItemize}
+\doxysubsection*{Static Public Member Functions inherited from \doxymbox{\hyperlink{class_forme}{Forme}}}
+\begin{DoxyCompactItemize}
+\item 
+static int {\bfseries charger} (ifstream \&f, vector$<$ \doxymbox{\hyperlink{class_forme}{Forme}} \texorpdfstring{$\ast$}{*} $>$ \&out)
+\end{DoxyCompactItemize}
+\doxysubsection*{Protected Member Functions inherited from \doxymbox{\hyperlink{class_forme}{Forme}}}
+\begin{DoxyCompactItemize}
+\item 
+void {\bfseries Parent} (\doxymbox{\hyperlink{class_forme_composee}{Forme\+Composee}} \texorpdfstring{$\ast$}{*}parent)
+\end{DoxyCompactItemize}
+
+
+\label{doc-func-members}
+\Hypertarget{class_segment_doc-func-members}
+\doxysubsection{Member Function Documentation}
+\Hypertarget{class_segment_a7e0ed0f158f9fce3e9c0ad6fdde5b29d}\index{Segment@{Segment}!aire@{aire}}
+\index{aire@{aire}!Segment@{Segment}}
+\doxysubsubsection{\texorpdfstring{aire()}{aire()}}
+{\footnotesize\ttfamily \label{class_segment_a7e0ed0f158f9fce3e9c0ad6fdde5b29d} 
+double Segment::\+aire (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [virtual]}}
+
+
+
+Implements \doxymbox{\hyperlink{class_forme}{Forme}}.
+
+\Hypertarget{class_segment_a3db7b28c8101f0fe1da4ec1beed64fbd}\index{Segment@{Segment}!centroide@{centroide}}
+\index{centroide@{centroide}!Segment@{Segment}}
+\doxysubsubsection{\texorpdfstring{centroide()}{centroide()}}
+{\footnotesize\ttfamily \label{class_segment_a3db7b28c8101f0fe1da4ec1beed64fbd} 
+\doxymbox{\hyperlink{class_vecteur2_d}{Vecteur2D}} Segment::\+centroide (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [virtual]}}
+
+
+
+Implements \doxymbox{\hyperlink{class_forme}{Forme}}.
+
+\Hypertarget{class_segment_a41e69a48e6318f638c1d21d4a6e35c26}\index{Segment@{Segment}!dessiner@{dessiner}}
+\index{dessiner@{dessiner}!Segment@{Segment}}
+\doxysubsubsection{\texorpdfstring{dessiner()}{dessiner()}}
+{\footnotesize\ttfamily \label{class_segment_a41e69a48e6318f638c1d21d4a6e35c26} 
+void Segment::\+dessiner (\begin{DoxyParamCaption}\item[{const \doxymbox{\hyperlink{class_visiteur_framework}{Visiteur\+Framework}} \texorpdfstring{$\ast$}{*}}]{v}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [virtual]}}
+
+
+
+Implements \doxymbox{\hyperlink{class_forme}{Forme}}.
+
+\Hypertarget{class_segment_a65056e7e5886b1993696688d832523e3}\index{Segment@{Segment}!homothetie@{homothetie}}
+\index{homothetie@{homothetie}!Segment@{Segment}}
+\doxysubsubsection{\texorpdfstring{homothetie()}{homothetie()}}
+{\footnotesize\ttfamily \label{class_segment_a65056e7e5886b1993696688d832523e3} 
+void Segment::\+homothetie (\begin{DoxyParamCaption}\item[{const double \&}]{rapport}{, }\item[{const \doxymbox{\hyperlink{class_vecteur2_d}{Vecteur2D}} \&}]{pivot}{ = {\ttfamily Vecteur2D:\+:\+Zero}}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [virtual]}}
+
+
+
+Implements \doxymbox{\hyperlink{class_forme}{Forme}}.
+
+\Hypertarget{class_segment_a28b3be893a35a0d73574354752c147fd}\index{Segment@{Segment}!operator string@{operator string}}
+\index{operator string@{operator string}!Segment@{Segment}}
+\doxysubsubsection{\texorpdfstring{operator string()}{operator string()}}
+{\footnotesize\ttfamily \label{class_segment_a28b3be893a35a0d73574354752c147fd} 
+Segment::\+operator string (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [virtual]}}
+
+
+
+Reimplemented from \doxymbox{\hyperlink{class_forme_simple}{Forme\+Simple}}.
+
+\Hypertarget{class_segment_ad1d42dc4db090e1108dd14c29a8d19f6}\index{Segment@{Segment}!rotation@{rotation}}
+\index{rotation@{rotation}!Segment@{Segment}}
+\doxysubsubsection{\texorpdfstring{rotation()}{rotation()}}
+{\footnotesize\ttfamily \label{class_segment_ad1d42dc4db090e1108dd14c29a8d19f6} 
+void Segment::\+rotation (\begin{DoxyParamCaption}\item[{const double \&}]{angle}{, }\item[{const \doxymbox{\hyperlink{class_vecteur2_d}{Vecteur2D}} \&}]{pivot}{ = {\ttfamily Vecteur2D:\+:\+Zero}}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [virtual]}}
+
+
+
+Implements \doxymbox{\hyperlink{class_forme}{Forme}}.
+
+\Hypertarget{class_segment_ae306fa779dd65ae6a44ef205403ae120}\index{Segment@{Segment}!sauvegarder@{sauvegarder}}
+\index{sauvegarder@{sauvegarder}!Segment@{Segment}}
+\doxysubsubsection{\texorpdfstring{sauvegarder()}{sauvegarder()}}
+{\footnotesize\ttfamily \label{class_segment_ae306fa779dd65ae6a44ef205403ae120} 
+void Segment::\+sauvegarder (\begin{DoxyParamCaption}\item[{const \doxymbox{\hyperlink{class_visiteur_sauvegarde_forme}{Visiteur\+Sauvegarde\+Forme}} \texorpdfstring{$\ast$}{*}}]{v}{, }\item[{ostream \&}]{f}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [virtual]}}
+
+
+
+Implements \doxymbox{\hyperlink{class_forme}{Forme}}.
+
+\Hypertarget{class_segment_a1526de395fc0428f27de15a24fae20e0}\index{Segment@{Segment}!translater@{translater}}
+\index{translater@{translater}!Segment@{Segment}}
+\doxysubsubsection{\texorpdfstring{translater()}{translater()}}
+{\footnotesize\ttfamily \label{class_segment_a1526de395fc0428f27de15a24fae20e0} 
+void Segment::\+translater (\begin{DoxyParamCaption}\item[{const \doxymbox{\hyperlink{class_vecteur2_d}{Vecteur2D}} \&}]{translation}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [virtual]}}
+
+
+
+Implements \doxymbox{\hyperlink{class_forme}{Forme}}.
+
+
+
+The documentation for this class was generated from the following files:\+\begin{DoxyCompactItemize}
+\item 
+CPP/\+include/\+Segment.\+h\item 
+CPP/\+src/\+Segment.\+cpp\end{DoxyCompactItemize}

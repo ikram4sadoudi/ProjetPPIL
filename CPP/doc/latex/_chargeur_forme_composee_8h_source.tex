@@ -1,0 +1,35 @@
+\doxysection{Chargeur\+Forme\+Composee.\+h}
+\hypertarget{_chargeur_forme_composee_8h_source}{}\label{_chargeur_forme_composee_8h_source}\index{CPP/include/ChargeurFormeComposee.h@{CPP/include/ChargeurFormeComposee.h}}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#pragma\ once}}
+\DoxyCodeLine{00002\ \textcolor{preprocessor}{\#include\ <sstream>}}
+\DoxyCodeLine{00003\ \textcolor{preprocessor}{\#include\ "{}ChargeurCOR.h"{}}}
+\DoxyCodeLine{00004\ \textcolor{preprocessor}{\#include\ "{}FormeComposee.h"{}}}
+\DoxyCodeLine{00005\ }
+\DoxyCodeLine{00006\ \textcolor{keyword}{using\ namespace\ }std;}
+\DoxyCodeLine{00007\ }
+\DoxyCodeLine{00008\ \textcolor{keyword}{class\ }ChargeurFormeComposee\ :\ \textcolor{keyword}{public}\ ChargeurCOR\ \{}
+\DoxyCodeLine{00009\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00010\ \ \ \ \ ChargeurFormeComposee(ChargeurCOR\ *next\ =\ NULL)\ :\ ChargeurCOR(next)\ \{\}}
+\DoxyCodeLine{00011\ }
+\DoxyCodeLine{00012\ \ \ \ \ \doxymbox{\hyperlink{class_forme}{Forme}}*\ charger1(\textcolor{keyword}{const}\ \textcolor{keywordtype}{string}\ \&ligne,\ stack<FormeComposee*>\ \&pileFC)\textcolor{keyword}{\ const\ }\{}
+\DoxyCodeLine{00013\ \ \ \ \ \ \ \ \ istringstream\ iss(ligne);}
+\DoxyCodeLine{00014\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{string}\ type;}
+\DoxyCodeLine{00015\ \ \ \ \ \ \ \ \ iss\ >>\ type;}
+\DoxyCodeLine{00016\ }
+\DoxyCodeLine{00017\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (type\ !=\ \textcolor{stringliteral}{"{}GROUPE"{}})\ \textcolor{keywordflow}{return}\ NULL;}
+\DoxyCodeLine{00018\ }
+\DoxyCodeLine{00019\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{int}\ nbFormes,\ couleur;}
+\DoxyCodeLine{00020\ \ \ \ \ \ \ \ \ \textcolor{keywordtype}{int}\ nb;}
+\DoxyCodeLine{00021\ \ \ \ \ \ \ \ \ iss\ >>\ nbFormes\ >>\ couleur;}
+\DoxyCodeLine{00022\ }
+\DoxyCodeLine{00023\ \ \ \ \ \ \ \ \ \doxymbox{\hyperlink{class_forme_composee}{FormeComposee}}\ *fc\ =\ \textcolor{keyword}{new}\ \doxymbox{\hyperlink{class_forme_composee}{FormeComposee}}((Forme::ECouleur)couleur);}
+\DoxyCodeLine{00024\ \ \ \ \ \ \ \ \ \textcolor{comment}{//\ On\ empile\ le\ groupe\ pour\ que\ les\ forme\ suivantes\ s\ ajoutent}}
+\DoxyCodeLine{00025\ \ \ \ \ \ \ \ \ pileFC.push(fc);}
+\DoxyCodeLine{00026\ }
+\DoxyCodeLine{00027\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ fc;}
+\DoxyCodeLine{00028\ \ \ \ \ \}}
+\DoxyCodeLine{00029\ \};}
+
+\end{DoxyCode}

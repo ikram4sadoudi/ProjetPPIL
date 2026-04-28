@@ -1,0 +1,26 @@
+\doxysection{Forme\+Simple.\+h}
+\hypertarget{_forme_simple_8h_source}{}\label{_forme_simple_8h_source}\index{CPP/include/FormeSimple.h@{CPP/include/FormeSimple.h}}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#pragma\ once}}
+\DoxyCodeLine{00002\ \textcolor{preprocessor}{\#include\ <string>}}
+\DoxyCodeLine{00003\ \textcolor{preprocessor}{\#include\ <sstream>}}
+\DoxyCodeLine{00004\ \textcolor{preprocessor}{\#include\ "{}Forme.h"{}}}
+\DoxyCodeLine{00005\ }
+\DoxyCodeLine{00006\ \textcolor{keyword}{using\ namespace\ }std;}
+\DoxyCodeLine{00007\ }
+\DoxyCodeLine{00008\ \textcolor{comment}{//\ Segment,\ Cercle,\ Triangle,\ Polygone\ héritent\ de\ celle-\/ci}}
+\DoxyCodeLine{00009\ \textcolor{keyword}{class\ }FormeSimple\ :\ \textcolor{keyword}{public}\ Forme\ \{\ \ \textcolor{comment}{//Classe\ abstraite}}
+\DoxyCodeLine{00010\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00011\ \ \ \ \ FormeSimple(\textcolor{keyword}{const}\ ECouleur\ \&couleur,\ FormeComposee\ *parent\ =\ NULL)}
+\DoxyCodeLine{00012\ \ \ \ \ \ \ \ \ :\ Forme(couleur,\ parent)}
+\DoxyCodeLine{00013\ \ \ \ \ \{\}}
+\DoxyCodeLine{00014\ }
+\DoxyCodeLine{00015\ \ \ \ \ \textcolor{keyword}{operator}\ string()\textcolor{keyword}{\ const\ }\{}
+\DoxyCodeLine{00016\ \ \ \ \ \ \ \ \ ostringstream\ os;}
+\DoxyCodeLine{00017\ \ \ \ \ \ \ \ \ os\ <<\ \textcolor{stringliteral}{"{}FormeSimple["{}}\ <<\ Forme::operator\ string()\ <<\ \textcolor{stringliteral}{"{}]"{}};}
+\DoxyCodeLine{00018\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{return}\ os.str();}
+\DoxyCodeLine{00019\ \ \ \ \ \}}
+\DoxyCodeLine{00020\ \};}
+
+\end{DoxyCode}

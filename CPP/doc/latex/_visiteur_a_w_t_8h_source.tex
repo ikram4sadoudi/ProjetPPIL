@@ -1,0 +1,32 @@
+\doxysection{Visiteur\+AWT.\+h}
+\hypertarget{_visiteur_a_w_t_8h_source}{}\label{_visiteur_a_w_t_8h_source}\index{CPP/include/VisiteurAWT.h@{CPP/include/VisiteurAWT.h}}
+
+\begin{DoxyCode}{0}
+\DoxyCodeLine{00001\ \textcolor{preprocessor}{\#pragma\ once}}
+\DoxyCodeLine{00002\ \textcolor{preprocessor}{\#include\ "{}VisiteurFramework.h"{}}}
+\DoxyCodeLine{00003\ \textcolor{preprocessor}{\#include\ "{}ClientTCP.h"{}}}
+\DoxyCodeLine{00004\ }
+\DoxyCodeLine{00005\ \textcolor{keyword}{using\ namespace\ }std;}
+\DoxyCodeLine{00006\ }
+\DoxyCodeLine{00007\ \textcolor{keyword}{class\ }VisiteurAWT\ :\ \textcolor{keyword}{public}\ \doxymbox{\hyperlink{class_visiteur_framework}{VisiteurFramework}}\ \{}
+\DoxyCodeLine{00008\ \textcolor{keyword}{public}:}
+\DoxyCodeLine{00009\ \ \ \ \ \textcolor{comment}{//\ Constructeur\ :\ se\ connecte\ au\ serveur\ Java}}
+\DoxyCodeLine{00010\ \ \ \ \ VisiteurAWT(\textcolor{keyword}{const}\ \textcolor{keywordtype}{string}\ \&adresse,\ \textcolor{keyword}{const}\ \textcolor{keywordtype}{short}\ \&port)\ \{}
+\DoxyCodeLine{00011\ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{if}\ (ClientTCP::getClientTCP().isConnected())}
+\DoxyCodeLine{00012\ \ \ \ \ \ \ \ \ \ \ \ \ \textcolor{keywordflow}{throw}\ ERREUR(\textcolor{stringliteral}{"{}Client\ TCP\ deja\ connecte!"{}});}
+\DoxyCodeLine{00013\ \ \ \ \ \ \ \ \ ClientTCP::getClientTCP().Connect(adresse,\ port);}
+\DoxyCodeLine{00014\ \ \ \ \ \}}
+\DoxyCodeLine{00015\ }
+\DoxyCodeLine{00016\ \ \ \ \ \textcolor{comment}{//\ Destructeur\ :\ se\ deconnecte}}
+\DoxyCodeLine{00017\ \ \ \ \ \string~VisiteurAWT()\ \{}
+\DoxyCodeLine{00018\ \ \ \ \ \ \ \ \ ClientTCP::getClientTCP().Disconnect();}
+\DoxyCodeLine{00019\ \ \ \ \ \}}
+\DoxyCodeLine{00020\ }
+\DoxyCodeLine{00021\ \ \ \ \ \textcolor{keywordtype}{void}\ visite(\textcolor{keyword}{const}\ \doxymbox{\hyperlink{class_cercle}{Cercle}}\ *c)\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00022\ \ \ \ \ \textcolor{keywordtype}{void}\ visite(\textcolor{keyword}{const}\ \doxymbox{\hyperlink{class_forme_composee}{FormeComposee}}\ *fc)\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00023\ \ \ \ \ \textcolor{keywordtype}{void}\ visite(\textcolor{keyword}{const}\ \doxymbox{\hyperlink{class_polygone}{Polygone}}\ *p)\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00024\ \ \ \ \ \textcolor{keywordtype}{void}\ visite(\textcolor{keyword}{const}\ \doxymbox{\hyperlink{class_segment}{Segment}}\ *s)\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00025\ \ \ \ \ \textcolor{keywordtype}{void}\ visite(\textcolor{keyword}{const}\ \doxymbox{\hyperlink{class_triangle}{Triangle}}\ *t)\ \textcolor{keyword}{const};}
+\DoxyCodeLine{00026\ \};}
+
+\end{DoxyCode}

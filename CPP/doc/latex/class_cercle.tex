@@ -1,0 +1,174 @@
+\doxysection{Cercle Class Reference}
+\hypertarget{class_cercle}{}\label{class_cercle}\index{Cercle@{Cercle}}
+Inheritance diagram for Cercle:\+\begin{figure}[H]
+\begin{center}
+\leavevmode
+\includegraphics[height=3.000000cm]{class_cercle}
+\end{center}
+\end{figure}
+\doxysubsubsection*{Public Member Functions}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{class_cercle_a7d79ea734c06f2474feabe22fc9a5182}\label{class_cercle_a7d79ea734c06f2474feabe22fc9a5182} 
+{\bfseries Cercle} (const \doxymbox{\hyperlink{class_vecteur2_d}{Vecteur2D}} \&centre, const double \&rayon, const ECouleur \&couleur=ECouleur::\+\+BLACK, \doxymbox{\hyperlink{class_forme_composee}{Forme\+Composee}} \texorpdfstring{$\ast$}{*}parent=NULL)
+\item 
+\Hypertarget{class_cercle_afcb93fb5301558cee78ca2be8cfd9134}\label{class_cercle_afcb93fb5301558cee78ca2be8cfd9134} 
+double {\bfseries Rayon} () const
+\item 
+double \doxymbox{\hyperlink{class_cercle_ac64e746039f8dd093f2c2ba1827bce43}{aire}} () const
+\item 
+void \doxymbox{\hyperlink{class_cercle_afa07359383c41133cc5ffc8c9abaa1d9}{translater}} (const \doxymbox{\hyperlink{class_vecteur2_d}{Vecteur2D}} \&translation)
+\item 
+void \doxymbox{\hyperlink{class_cercle_a3bfdfa5137ff11add68b5f39b6836593}{homothetie}} (const double \&rapport, const \doxymbox{\hyperlink{class_vecteur2_d}{Vecteur2D}} \&pivot=Vecteur2\+D::\+\+Zero)
+\item 
+void \doxymbox{\hyperlink{class_cercle_a39af7b50dacaa84bfbcb462ec0c70bac}{rotation}} (const double \&angle, const \doxymbox{\hyperlink{class_vecteur2_d}{Vecteur2D}} \&pivot=Vecteur2\+D::\+\+Zero)
+\item 
+void \doxymbox{\hyperlink{class_cercle_ab6c9d14d7692ecc86b31edbb81c56334}{dessiner}} (const \doxymbox{\hyperlink{class_visiteur_framework}{Visiteur\+Framework}} \texorpdfstring{$\ast$}{*}v) const
+\item 
+void \doxymbox{\hyperlink{class_cercle_ad1909a532ba7ab29d0209eb62a73b928}{sauvegarder}} (const \doxymbox{\hyperlink{class_visiteur_sauvegarde_forme}{Visiteur\+Sauvegarde\+Forme}} \texorpdfstring{$\ast$}{*}v, ostream \&f) const
+\item 
+\doxymbox{\hyperlink{class_vecteur2_d}{Vecteur2D}} \doxymbox{\hyperlink{class_cercle_acdfa089099b80fa27ffad4d0a2ed3944}{centroide}} () const
+\item 
+\doxymbox{\hyperlink{class_cercle_a01dfce2b49afb0dcb5bd176d4145b71a}{operator string}} () const
+\end{DoxyCompactItemize}
+\doxysubsection*{Public Member Functions inherited from \doxymbox{\hyperlink{class_forme_simple}{Forme\+Simple}}}
+\begin{DoxyCompactItemize}
+\item 
+{\bfseries Forme\+Simple} (const ECouleur \&couleur, \doxymbox{\hyperlink{class_forme_composee}{Forme\+Composee}} \texorpdfstring{$\ast$}{*}parent=NULL)
+\item 
+\doxymbox{\hyperlink{class_forme_simple_aeb476b29280cfb3d8839df421c0de75d}{operator string}} () const
+\end{DoxyCompactItemize}
+\doxysubsection*{Public Member Functions inherited from \doxymbox{\hyperlink{class_forme}{Forme}}}
+\begin{DoxyCompactItemize}
+\item 
+{\bfseries Forme} (const ECouleur \&couleur, \doxymbox{\hyperlink{class_forme_composee}{Forme\+Composee}} \texorpdfstring{$\ast$}{*}parent=NULL)
+\item 
+\doxymbox{\hyperlink{class_forme_composee}{Forme\+Composee}} \texorpdfstring{$\ast$}{*} {\bfseries Parent} () const
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Public Attributes}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{class_cercle_a5c9a3407c4aa0e9a4767ab9400571e01}\label{class_cercle_a5c9a3407c4aa0e9a4767ab9400571e01} 
+\doxymbox{\hyperlink{class_vecteur2_d}{Vecteur2D}} {\bfseries Centre}
+\end{DoxyCompactItemize}
+\doxysubsection*{Public Attributes inherited from \doxymbox{\hyperlink{class_forme}{Forme}}}
+\begin{DoxyCompactItemize}
+\item 
+ECouleur {\bfseries Couleur}
+\end{DoxyCompactItemize}
+\doxysubsubsection*{Additional Inherited Members}
+\doxysubsection*{Public Types inherited from \doxymbox{\hyperlink{class_forme}{Forme}}}
+\begin{DoxyCompactItemize}
+\item 
+\Hypertarget{class_forme_a3b1bd0507fc20a69e92796f7fb87b008}\label{class_forme_a3b1bd0507fc20a69e92796f7fb87b008} 
+enum {\bfseries ECouleur} \{ \newline
+{\bfseries BLACK} = 0
+, {\bfseries BLUE} = 1
+, {\bfseries RED} = 2
+, {\bfseries GREEN} = 3
+, \newline
+{\bfseries YELLOW} = 4
+, {\bfseries CYAN} = 5
+ \}
+\end{DoxyCompactItemize}
+\doxysubsection*{Static Public Member Functions inherited from \doxymbox{\hyperlink{class_forme}{Forme}}}
+\begin{DoxyCompactItemize}
+\item 
+static int {\bfseries charger} (ifstream \&f, vector$<$ \doxymbox{\hyperlink{class_forme}{Forme}} \texorpdfstring{$\ast$}{*} $>$ \&out)
+\end{DoxyCompactItemize}
+\doxysubsection*{Protected Member Functions inherited from \doxymbox{\hyperlink{class_forme}{Forme}}}
+\begin{DoxyCompactItemize}
+\item 
+void {\bfseries Parent} (\doxymbox{\hyperlink{class_forme_composee}{Forme\+Composee}} \texorpdfstring{$\ast$}{*}parent)
+\end{DoxyCompactItemize}
+
+
+\label{doc-func-members}
+\Hypertarget{class_cercle_doc-func-members}
+\doxysubsection{Member Function Documentation}
+\Hypertarget{class_cercle_ac64e746039f8dd093f2c2ba1827bce43}\index{Cercle@{Cercle}!aire@{aire}}
+\index{aire@{aire}!Cercle@{Cercle}}
+\doxysubsubsection{\texorpdfstring{aire()}{aire()}}
+{\footnotesize\ttfamily \label{class_cercle_ac64e746039f8dd093f2c2ba1827bce43} 
+double Cercle::\+aire (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [virtual]}}
+
+
+
+Implements \doxymbox{\hyperlink{class_forme}{Forme}}.
+
+\Hypertarget{class_cercle_acdfa089099b80fa27ffad4d0a2ed3944}\index{Cercle@{Cercle}!centroide@{centroide}}
+\index{centroide@{centroide}!Cercle@{Cercle}}
+\doxysubsubsection{\texorpdfstring{centroide()}{centroide()}}
+{\footnotesize\ttfamily \label{class_cercle_acdfa089099b80fa27ffad4d0a2ed3944} 
+\doxymbox{\hyperlink{class_vecteur2_d}{Vecteur2D}} Cercle::\+centroide (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [virtual]}}
+
+
+
+Implements \doxymbox{\hyperlink{class_forme}{Forme}}.
+
+\Hypertarget{class_cercle_ab6c9d14d7692ecc86b31edbb81c56334}\index{Cercle@{Cercle}!dessiner@{dessiner}}
+\index{dessiner@{dessiner}!Cercle@{Cercle}}
+\doxysubsubsection{\texorpdfstring{dessiner()}{dessiner()}}
+{\footnotesize\ttfamily \label{class_cercle_ab6c9d14d7692ecc86b31edbb81c56334} 
+void Cercle::\+dessiner (\begin{DoxyParamCaption}\item[{const \doxymbox{\hyperlink{class_visiteur_framework}{Visiteur\+Framework}} \texorpdfstring{$\ast$}{*}}]{v}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [virtual]}}
+
+
+
+Implements \doxymbox{\hyperlink{class_forme}{Forme}}.
+
+\Hypertarget{class_cercle_a3bfdfa5137ff11add68b5f39b6836593}\index{Cercle@{Cercle}!homothetie@{homothetie}}
+\index{homothetie@{homothetie}!Cercle@{Cercle}}
+\doxysubsubsection{\texorpdfstring{homothetie()}{homothetie()}}
+{\footnotesize\ttfamily \label{class_cercle_a3bfdfa5137ff11add68b5f39b6836593} 
+void Cercle::\+homothetie (\begin{DoxyParamCaption}\item[{const double \&}]{rapport}{, }\item[{const \doxymbox{\hyperlink{class_vecteur2_d}{Vecteur2D}} \&}]{pivot}{ = {\ttfamily Vecteur2D:\+:\+Zero}}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [virtual]}}
+
+
+
+Implements \doxymbox{\hyperlink{class_forme}{Forme}}.
+
+\Hypertarget{class_cercle_a01dfce2b49afb0dcb5bd176d4145b71a}\index{Cercle@{Cercle}!operator string@{operator string}}
+\index{operator string@{operator string}!Cercle@{Cercle}}
+\doxysubsubsection{\texorpdfstring{operator string()}{operator string()}}
+{\footnotesize\ttfamily \label{class_cercle_a01dfce2b49afb0dcb5bd176d4145b71a} 
+Cercle::\+operator string (\begin{DoxyParamCaption}{}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [virtual]}}
+
+
+
+Reimplemented from \doxymbox{\hyperlink{class_forme}{Forme}}.
+
+\Hypertarget{class_cercle_a39af7b50dacaa84bfbcb462ec0c70bac}\index{Cercle@{Cercle}!rotation@{rotation}}
+\index{rotation@{rotation}!Cercle@{Cercle}}
+\doxysubsubsection{\texorpdfstring{rotation()}{rotation()}}
+{\footnotesize\ttfamily \label{class_cercle_a39af7b50dacaa84bfbcb462ec0c70bac} 
+void Cercle::\+rotation (\begin{DoxyParamCaption}\item[{const double \&}]{angle}{, }\item[{const \doxymbox{\hyperlink{class_vecteur2_d}{Vecteur2D}} \&}]{pivot}{ = {\ttfamily Vecteur2D:\+:\+Zero}}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [virtual]}}
+
+
+
+Implements \doxymbox{\hyperlink{class_forme}{Forme}}.
+
+\Hypertarget{class_cercle_ad1909a532ba7ab29d0209eb62a73b928}\index{Cercle@{Cercle}!sauvegarder@{sauvegarder}}
+\index{sauvegarder@{sauvegarder}!Cercle@{Cercle}}
+\doxysubsubsection{\texorpdfstring{sauvegarder()}{sauvegarder()}}
+{\footnotesize\ttfamily \label{class_cercle_ad1909a532ba7ab29d0209eb62a73b928} 
+void Cercle::\+sauvegarder (\begin{DoxyParamCaption}\item[{const \doxymbox{\hyperlink{class_visiteur_sauvegarde_forme}{Visiteur\+Sauvegarde\+Forme}} \texorpdfstring{$\ast$}{*}}]{v}{, }\item[{ostream \&}]{f}{}\end{DoxyParamCaption}) const\hspace{0.3cm}{\ttfamily [virtual]}}
+
+
+
+Implements \doxymbox{\hyperlink{class_forme}{Forme}}.
+
+\Hypertarget{class_cercle_afa07359383c41133cc5ffc8c9abaa1d9}\index{Cercle@{Cercle}!translater@{translater}}
+\index{translater@{translater}!Cercle@{Cercle}}
+\doxysubsubsection{\texorpdfstring{translater()}{translater()}}
+{\footnotesize\ttfamily \label{class_cercle_afa07359383c41133cc5ffc8c9abaa1d9} 
+void Cercle::\+translater (\begin{DoxyParamCaption}\item[{const \doxymbox{\hyperlink{class_vecteur2_d}{Vecteur2D}} \&}]{translation}{}\end{DoxyParamCaption})\hspace{0.3cm}{\ttfamily [inline]}, {\ttfamily [virtual]}}
+
+
+
+Implements \doxymbox{\hyperlink{class_forme}{Forme}}.
+
+
+
+The documentation for this class was generated from the following files:\+\begin{DoxyCompactItemize}
+\item 
+CPP/\+include/\+Cercle.\+h\item 
+CPP/\+src/\+Cercle.\+cpp\end{DoxyCompactItemize}
